@@ -1,0 +1,5 @@
+@startuml
+skinparam hyperlinkColor red
+:hyperlinkColor setting;
+:[[http://plantuml.com]];
+@enduml

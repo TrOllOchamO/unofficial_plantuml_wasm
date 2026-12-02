@@ -1,0 +1,10 @@
+@startuml
+skinparam shadowing true
+start
+if (shadow?) then (yes)
+  :render blur;
+else (no)
+  :flat;
+endif
+stop
+@enduml

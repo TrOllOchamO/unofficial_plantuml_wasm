@@ -1,0 +1,9 @@
+@startuml
+class Physique {
+  {field} <latex>E = mc^2 \quad \text{where } m \text{ is the mass}</latex>
+  {field} <latex>v_{\text{max}} = \frac{\text{distance}}{\text{time}}</latex>
+  {field} <latex>\textbf{bold}\ \textit{italic}\ \texttt{mono}\ \textsf{sans}</latex>
+}
+note right of Physique : <latex>\text{ffi fl AVATAR --- Größe à côté}</latex>
+Physique --> Physique : <latex>\mbox{if } x > 0 \text{ then } \sqrt{\text{area}}</latex>
+@enduml

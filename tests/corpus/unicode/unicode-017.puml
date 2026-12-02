@@ -1,0 +1,4 @@
+@startuml
+skinparam dpi 150
+A -> B : שלום world مرحبا 7
+@enduml

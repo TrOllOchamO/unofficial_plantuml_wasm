@@ -1,0 +1,5 @@
+@startchart
+h-axis [A, B, C]
+v-axis 0 --> 0.01 spacing 0.002
+bar "X" [0.002, 0.005, 0.008]
+@endchart

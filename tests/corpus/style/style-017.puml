@@ -1,0 +1,5 @@
+@startuml
+<style> title { FontColor red } </style>
+title Hello single-line style
+Alice -> Bob : hi
+@enduml

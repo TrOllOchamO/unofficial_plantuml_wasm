@@ -1,0 +1,8 @@
+@startuml
+skinparam shadowing true
+[*] --> Idle
+Idle --> Busy : work
+state Busy {
+  [*] --> Step1
+}
+@enduml

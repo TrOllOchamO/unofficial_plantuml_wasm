@@ -1,0 +1,6 @@
+@startuml
+object eq {
+  euler = <latex>e^{i\pi}+1=0</latex>
+}
+note left of eq : <math>lim_(x->0) (sin x)/x = 1</math>
+@enduml

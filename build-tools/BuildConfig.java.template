@@ -1,0 +1,131 @@
+// PROVENANCE: home-grown glue (GENERATED build config). Category: GLUE (build).
+//
+// ⚠️ GENERATED FILE, DO NOT EDIT BY HAND.
+// Produced by the build-config generation step (exec-maven-plugin, phase
+// generate-sources) from this template + the Maven feature.* properties
+// (see pom.xml). The src/.../config/BuildConfig.java target is gitignored.
+// To change a default value: edit pom.xml (<feature.*>) or override on the
+// CLI (-Dfeature.fonts.default=none …), not this .java.
+//
+// The constants stay `static final`: TeaVM folds them into constants and
+// tree-shakes the branches/data guarded by a disabled flag out of the
+// wasm (see ARCHITECTURE.md, Configurability).
+package org.plantumlwasm.config;
+
+public final class BuildConfig {
+    private BuildConfig() {}
+
+    // --- Factories (feature.factory.* axis) -----------------------------------
+    public static final boolean FACTORY_SEQUENCE = @FACTORY_SEQUENCE@;
+    public static final boolean FACTORY_ACTIVITY = @FACTORY_ACTIVITY@;
+    public static final boolean FACTORY_STATE = @FACTORY_STATE@;
+    // "Breadth" factories without graphviz (Phase 3). The effective
+    // tree-shaking is done by PatchFactoryList (-Dfactory.keep axis); these
+    // constants document the compiled scope and stay available on the Java side.
+    public static final boolean FACTORY_MINDMAP = @FACTORY_MINDMAP@;
+    public static final boolean FACTORY_WBS = @FACTORY_WBS@;
+    public static final boolean FACTORY_TIMING = @FACTORY_TIMING@;
+    public static final boolean FACTORY_NWDIAG = @FACTORY_NWDIAG@;
+    public static final boolean FACTORY_SALT = @FACTORY_SALT@;
+    public static final boolean FACTORY_EBNF = @FACTORY_EBNF@;
+    public static final boolean FACTORY_REGEX = @FACTORY_REGEX@;
+    // svek families (graphviz/dot, Phase 4). As with breadth, the effective
+    // tree-shaking is done by PatchFactoryList; these constants document the
+    // compiled scope. class+object→ClassDiagramFactory,
+    // component+deployment+usecase→DescriptionDiagramFactory, er→ChenEerDiagramFactory.
+    public static final boolean FACTORY_CLASS = @FACTORY_CLASS@;
+    public static final boolean FACTORY_OBJECT = @FACTORY_OBJECT@;
+    public static final boolean FACTORY_COMPONENT = @FACTORY_COMPONENT@;
+    public static final boolean FACTORY_DEPLOYMENT = @FACTORY_DEPLOYMENT@;
+    public static final boolean FACTORY_USECASE = @FACTORY_USECASE@;
+    public static final boolean FACTORY_ER = @FACTORY_ER@;
+    // "breadth-2" batch (Phase 5). json/yaml/chart/activity-legacy =
+    // home-grown layout (NOT graphviz); archimate = DescriptionDiagramFactory (svek).
+    // The effective tree-shaking is done by PatchFactoryList (-Dfactory.keep
+    // axis); these constants document the compiled scope.
+    public static final boolean FACTORY_JSON = @FACTORY_JSON@;
+    public static final boolean FACTORY_YAML = @FACTORY_YAML@;
+    public static final boolean FACTORY_CHART = @FACTORY_CHART@;
+    public static final boolean FACTORY_ACTIVITYLEGACY = @FACTORY_ACTIVITYLEGACY@;
+    public static final boolean FACTORY_ARCHIMATE = @FACTORY_ARCHIMATE@;
+    // gantt (project/*, home-grown layout). Depends on the current clock (today /
+    // %now / %date) → pinned by PatchClockCalls + WasmEntry.render(now:).
+    // Tree-shaking by PatchFactoryList; this constant documents the scope.
+    public static final boolean FACTORY_GANTT = @FACTORY_GANTT@;
+
+    // --- Output formats (feature.format.* axis) ----------------------------
+    // Format = first-class configuration axis. WasmEntry.render(format:)
+    // maps the wire token ("svg"/"png"/"atxt"/…) to FileFormat; when the
+    // matching axis is false (format not compiled), it cleanly REFUSES (return
+    // code 1, message "format X not compiled") and does not attempt the export (the driver
+    // was tree-shaken by PatchFormatKeep). The tree-shaking gating itself
+    // happens at build time (PatchFormatKeep on ImageBuilder.createUGraphic);
+    // these static final constants drive the refusal on the WasmEntry side and
+    // document the compiled scope. svg/png/atxt/utxt/eps/latex/vdx/html5/braille
+    // go through the createUGraphic switch; pdf/xmi/scxml/graphml through other
+    // exporters (axis declared, path not wired yet).
+    public static final boolean FORMAT_SVG = @FORMAT_SVG@;
+    public static final boolean FORMAT_PNG = @FORMAT_PNG@;
+    public static final boolean FORMAT_ATXT = @FORMAT_ATXT@;
+    public static final boolean FORMAT_UTXT = @FORMAT_UTXT@;
+    public static final boolean FORMAT_EPS = @FORMAT_EPS@;
+    public static final boolean FORMAT_LATEX = @FORMAT_LATEX@;
+    public static final boolean FORMAT_VDX = @FORMAT_VDX@;
+    public static final boolean FORMAT_HTML5 = @FORMAT_HTML5@;
+    public static final boolean FORMAT_BRAILLE = @FORMAT_BRAILLE@;
+    public static final boolean FORMAT_PDF = @FORMAT_PDF@;
+    public static final boolean FORMAT_XMI = @FORMAT_XMI@;
+    public static final boolean FORMAT_SCXML = @FORMAT_SCXML@;
+    public static final boolean FORMAT_GRAPHML = @FORMAT_GRAPHML@;
+
+    // --- Embedded default fonts (feature.fonts.default axis) -------------
+    // FONT_SANS  : embedded DejaVu Sans family (proportional).
+    // FONT_MONO  : embedded DejaVu Sans Mono family (monospace).
+    // FONT_SERIF : embedded DejaVu Serif family (font-family="Serif" text,
+    //              e.g. gantt resource names).
+    // FONT_NOTO_EMOJI : embedded Noto Emoji family (monochrome), for the
+    //              `<font:Noto Emoji>` markup (the plantuml.com server has it).
+    //              Token `noto-emoji` in feature.fonts.default. ~1 MB brotli.
+    // `none` ⇒ all false ⇒ no font byte[] in the wasm (text measurement
+    //          will fail visibly; that is the intended effect of the axis:
+    //          a disabled axis REALLY removes the data).
+    public static final boolean FONT_SANS = @FONT_SANS@;
+    public static final boolean FONT_MONO = @FONT_MONO@;
+    public static final boolean FONT_SERIF = @FONT_SERIF@;
+    public static final boolean FONT_NOTO_EMOJI = @FONT_NOTO_EMOJI@;
+
+    // --- Embeds (feature.embed.* axis) ----------------------------------------
+    public static final boolean EMBED_IMAGES = @EMBED_IMAGES@;
+    public static final boolean EMBED_EMOJI = @EMBED_EMOJI@;
+    // EMOJI_PARSER_SAX (feature.emoji.parser axis, resolved at build): true ⇒
+    // emoji rendering goes through SvgSaxParser (via EmojiSaxBridge) instead of
+    // the nano-parser; required by GRADIENT sets (Noto: nano renders them
+    // white). "auto" (default) ⇒ true iff the embedded set contains
+    // gradients; the jar's twemoji ⇒ false (byte-identical, sax branch folded
+    // and tree-shaken by TeaVM).
+    public static final boolean EMOJI_PARSER_SAX = @EMOJI_PARSER_SAX@;
+    public static final boolean EMBED_STDLIB = @EMBED_STDLIB@;
+    // openiconic embed ("<&name>" → SVG <path>). First embed axis. ON ⇒
+    // OpenIconicData embeds the 223 SVGs and OpenIcon/PSystemListOpenIconic
+    // are stripped from the jar (our shadows read the map). OFF ⇒ empty stub
+    // (no SVG byte in the wasm) + jar unchanged.
+    public static final boolean EMBED_OPENICONIC = @EMBED_OPENICONIC@;
+    // i18n embed (localized Creole labels, e.g. "ebnf.*" → Digit/NonDigit/
+    // AnyChar… under `!option useDescriptiveNames true`). ON ⇒ I18nData embeds
+    // all the i18n*.properties bundles and I18n is stripped from the jar (our
+    // shadow removes the isTeaVM short-circuit and reads the map). OFF (default) ⇒
+    // empty stub (no label byte in the wasm) + jar unchanged (upstream I18n
+    // short-circuits to the raw \d/\D/. value).
+    public static final boolean EMBED_I18N = @EMBED_I18N@;
+
+    /** feature.embed.themes != none: the listed bundled themes of the jar
+     *  (themes/puml-theme-*) embedded; `!theme X` recovers the upstream
+     *  bundled branch for them and %get_all_theme lists them. none => empty
+     *  ThemeData stub. */
+    public static final boolean EMBED_THEMES = @EMBED_THEMES@;
+
+    /** feature.crash.qrcode: source QR on the crash panel. Its upstream
+     *  caller (flashcode/FlashCodeUtilsZxing) is GPL-only; OFF => no QR,
+     *  which is what upstream's non-GPL editions render. */
+    public static final boolean CRASH_QRCODE = @CRASH_QRCODE@;
+}

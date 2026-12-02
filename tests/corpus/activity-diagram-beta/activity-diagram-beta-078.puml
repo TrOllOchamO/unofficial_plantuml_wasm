@@ -1,0 +1,12 @@
+@startuml
+start
+:{{json
+{
+  "host": "localhost",
+  "port": 8080,
+  "tls": true
+}
+}}
+Configuration;
+stop
+@enduml

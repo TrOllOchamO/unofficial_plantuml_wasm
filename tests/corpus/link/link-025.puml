@@ -1,0 +1,5 @@
+@startuml
+skinparam hyperlinkUnderline 5
+:hyperlinkColor setting;
+:[[http://plantuml.com]];
+@enduml

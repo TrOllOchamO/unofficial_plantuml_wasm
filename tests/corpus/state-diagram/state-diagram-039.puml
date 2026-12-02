@@ -1,0 +1,7 @@
+@startuml
+skinparam statediagramedgelabelstyle node
+[*] --> Idle
+Idle --> Running : start
+Running --> Idle : stop
+Running --> [*]
+@enduml

@@ -1,0 +1,11 @@
+# PROVENANCE: our own code (embedding example). Category: GLUE (examples).
+[package]
+name = "unofficial-plantuml-wasm-example"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+# Same wasmtime version as the prebuilt C API the C example links
+# (third-party/wasmtime/fetch-wasmtime.sh).
+wasmtime = "43"

@@ -1,0 +1,4 @@
+# The Dockerfile copies one file of the repository, the TeaVM patch, so the
+# build context holds that file alone.
+*
+!patches/teavm/teavm-0.13.1-wasi.patch

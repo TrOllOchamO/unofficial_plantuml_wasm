@@ -1,0 +1,5 @@
+@startuml
+state Car
+state CarWithWheel
+Car -> CarWithWheel : Add wheel to car [[http://plantuml.com/state-diagram]]
+@enduml

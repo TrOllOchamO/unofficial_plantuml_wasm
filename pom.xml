@@ -1,0 +1,727 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>org.plantumlwasm</groupId>
+    <artifactId>unofficial-plantuml-wasm</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+
+    <name>unofficial_plantuml_wasm</name>
+    <description>Byte-identical PlantUML reconstruction compiled to WebAssembly (Typst plugin).</description>
+    <url>https://plantuml.com</url>
+
+    <!-- The project is distributed under Apache-2.0. PlantUML (multi-licensed)
+         is elected under its Apache option (ASL); FreeType under FTL; Graphviz
+         stays EPL-1.0 as a component. Full detail: LICENSING.md, THIRD-PARTY.md. -->
+    <licenses>
+        <license>
+            <name>Apache License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
+    <properties>
+        <java.version>11</java.version>
+        <teavm.version>0.13.0-SNAPSHOT</teavm.version>
+        <plantuml.version>1.2026.6</plantuml.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- ================================================================
+             BUILD SETTINGS: the reference for every key a configuration
+             (configs/*.properties) can set. The value written here is the
+             one a configuration gets for a key it does not mention: off.
+             For each key: what it gives you, when to turn it on or leave it
+             off, and what it costs. Sizes are approximate (brotli-compressed
+             data inside the wasm). `make list` prints the names the
+             list-valued keys accept; `make config CONFIG=<file>` shows how a
+             configuration resolves; dist/<name>/licenses/LICENSE.md tells what the
+             result contains license-wise.
+             ================================================================ -->
+
+        <!-- Code optimization of the Java-to-wasm compiler (TeaVM).
+             FULL: the first render of each diagram type starts about 1.3 to
+             1.7x faster (the host compiles fewer functions), for a binary
+             about 35-40% larger. ADVANCED: smaller download, slower first
+             render. Output is identical either way (docs/performance.md).
+             Set it per build: make build CONFIG=<file> OPT=ADVANCED. -->
+        <teavm.optimizationLevel>FULL</teavm.optimizationLevel>
+
+        <!-- ================================================================
+             DIAGRAM TYPES: feature.factory.<type>=true lets the wasm render
+             @start<type> (or the type @startuml detects). A type left off
+             renders PlantUML's "diagram not supported" panel. Turn on what
+             your documents use: each type adds its code, and the types
+             marked [Graphviz] also bring the Graphviz layout engine (several
+             MB, EPL-1.0 license) the first time one of them is on.
+             ================================================================ -->
+        <!-- Sequence diagrams: messages exchanged between participants over
+             time. https://plantuml.com/sequence-diagram -->
+        <feature.factory.sequence>false</feature.factory.sequence>
+        <!-- Activity diagrams (flowcharts of steps, decisions and forks).
+             https://plantuml.com/activity-diagram-beta -->
+        <feature.factory.activity>false</feature.factory.activity>
+        <!-- [Graphviz] State diagrams (state machines).
+             https://plantuml.com/state-diagram -->
+        <feature.factory.state>false</feature.factory.state>
+        <!-- Mind maps. https://plantuml.com/mindmap-diagram -->
+        <feature.factory.mindmap>false</feature.factory.mindmap>
+        <!-- Work breakdown structures (a project split into tasks).
+             https://plantuml.com/wbs-diagram -->
+        <feature.factory.wbs>false</feature.factory.wbs>
+        <!-- Timing diagrams (signals and states over time).
+             https://plantuml.com/timing-diagram -->
+        <feature.factory.timing>false</feature.factory.timing>
+        <!-- Network diagrams (hosts and the networks they sit on).
+             https://plantuml.com/nwdiag -->
+        <feature.factory.nwdiag>false</feature.factory.nwdiag>
+        <!-- Salt: wireframes of user interfaces (windows, buttons, trees).
+             https://plantuml.com/salt -->
+        <feature.factory.salt>false</feature.factory.salt>
+        <!-- EBNF grammars drawn as railroad diagrams.
+             https://plantuml.com/ebnf -->
+        <feature.factory.ebnf>false</feature.factory.ebnf>
+        <!-- Regular expressions drawn as railroad diagrams.
+             https://plantuml.com/regex -->
+        <feature.factory.regex>false</feature.factory.regex>
+        <!-- [Graphviz] Class diagrams (classes, interfaces and their
+             relations). https://plantuml.com/class-diagram -->
+        <feature.factory.class>false</feature.factory.class>
+        <!-- [Graphviz] Object diagrams (instances and their links).
+             https://plantuml.com/object-diagram -->
+        <feature.factory.object>false</feature.factory.object>
+        <!-- [Graphviz] Component diagrams (software parts and their
+             interfaces). https://plantuml.com/component-diagram -->
+        <feature.factory.component>false</feature.factory.component>
+        <!-- [Graphviz] Deployment diagrams (machines, databases, clouds and
+             what runs on them). https://plantuml.com/deployment-diagram -->
+        <feature.factory.deployment>false</feature.factory.deployment>
+        <!-- [Graphviz] Use case diagrams (actors and what they do with a
+             system). https://plantuml.com/use-case-diagram -->
+        <feature.factory.usecase>false</feature.factory.usecase>
+        <!-- [Graphviz] Entity-relationship diagrams in Chen notation
+             (@startchen). https://plantuml.com/er-diagram -->
+        <feature.factory.er>false</feature.factory.er>
+        <!-- JSON data drawn as a tree. https://plantuml.com/json -->
+        <feature.factory.json>false</feature.factory.json>
+        <!-- YAML data drawn as a tree. https://plantuml.com/yaml -->
+        <feature.factory.yaml>false</feature.factory.yaml>
+        <!-- Charts (bars, lines...). https://plantuml.com/chart-diagram -->
+        <feature.factory.chart>false</feature.factory.chart>
+        <!-- Activity diagrams in the old syntax. Only for old documents: the
+             current syntax is feature.factory.activity.
+             https://plantuml.com/activity-diagram-legacy -->
+        <feature.factory.activitylegacy>false</feature.factory.activitylegacy>
+        <!-- [Graphviz] ArchiMate enterprise architecture diagrams.
+             https://plantuml.com/archimate-diagram -->
+        <feature.factory.archimate>false</feature.factory.archimate>
+        <!-- Gantt charts (project schedules). A wasm has no clock: "today"
+             and %now come from the date the host passes at render time.
+             https://plantuml.com/gantt-diagram -->
+        <feature.factory.gantt>false</feature.factory.gantt>
+        <!-- Small utilities rather than diagrams: the color table
+             (https://plantuml.com/color), emoji lists, standalone formatted
+             text (@startcreole, https://plantuml.com/creole). -->
+        <feature.factory.misc>false</feature.factory.misc>
+        <!-- Hidden "easter egg" diagrams, one key each, only with
+             feature.factory.misc=true (e.g. `sudoku 42` draws a sudoku).
+             Nobody needs them; dedication and sudoku are GPL-only and make
+             a binary with Graphviz NOT redistributable (LICENSING.md). -->
+        <feature.misc.apple2>false</feature.misc.apple2>
+        <feature.misc.charlie>false</feature.misc.charlie>
+        <feature.misc.dedication>false</feature.misc.dedication>
+        <feature.misc.egg>false</feature.misc.egg>
+        <feature.misc.path>false</feature.misc.path>
+        <feature.misc.rip>false</feature.misc.rip>
+        <feature.misc.sudoku>false</feature.misc.sudoku>
+        <!-- QR code of the source on the panel PlantUML draws when it crashes.
+             Off, the panel is the same without the QR. Its code is GPL-only:
+             on, a binary with Graphviz is NOT redistributable. Leave it off
+             unless you want the exact CLI crash panel. -->
+        <feature.crash.qrcode>false</feature.crash.qrcode>
+        <!-- Board diagrams (@startboard): items nested with * / ** laid out
+             as a board of cards. Experimental upstream, not documented on
+             plantuml.com. -->
+        <feature.factory.board>false</feature.factory.board>
+        <!-- Business process diagrams (@startbpm). Experimental upstream,
+             not documented on plantuml.com. -->
+        <feature.factory.bpm>false</feature.factory.bpm>
+        <!-- Git history (@startgit): a list of commits drawn as a graph.
+             Experimental upstream, not documented on plantuml.com. -->
+        <feature.factory.git>false</feature.factory.git>
+        <!-- File trees (folders and files). https://plantuml.com/files-diagram -->
+        <feature.factory.files>false</feature.factory.files>
+        <!-- HCL data (the Terraform configuration language) drawn as a
+             tree (@starthcl). Experimental upstream, not documented on
+             plantuml.com. -->
+        <feature.factory.hcl>false</feature.factory.hcl>
+        <!-- Graphs written in Graphviz's own DOT language, laid out by the
+             embedded Graphviz. SVG output only. https://plantuml.com/dot -->
+        <feature.factory.dot>false</feature.factory.dot>
+        <!-- Math formulas, standalone or inside other diagrams, drawn with
+             JLaTeXMath like the CLI. https://plantuml.com/ascii-math -->
+        <feature.factory.math>false</feature.factory.math>
+        <!-- ditaa: boxes drawn in ASCII art turned into a picture. Raster
+             output (PNG). https://plantuml.com/ditaa -->
+        <feature.factory.ditaa>false</feature.factory.ditaa>
+        <!-- Smetana, PlantUML's Java translation of Graphviz, used only by
+             diagrams that ask for it with `!pragma layout smetana`; the
+             others keep Graphviz. Turn it on if your documents use that
+             pragma (off, they are laid out by Graphviz instead).
+             https://plantuml.com/smetana02 -->
+        <feature.layout.smetana>false</feature.layout.smetana>
+
+        <!-- ================================================================
+             OUTPUT FORMATS: feature.format.<format>=true lets the host ask
+             for that format. A format left off is refused with an error
+             image. Turn on what your host displays: SVG is enough for web
+             pages and Typst.
+             ================================================================ -->
+        <!-- SVG: vector image, the usual choice. -->
+        <feature.format.svg>false</feature.format.svg>
+        <!-- PNG: raster image (adds Java's 2D renderer, zlib and FreeType
+             rasterization). For hosts that cannot show SVG. -->
+        <feature.format.png>false</feature.format.png>
+        <!-- ASCII art text (sequence diagrams and a few others). -->
+        <feature.format.atxt>false</feature.format.atxt>
+        <!-- Unicode art text (box-drawing characters). -->
+        <feature.format.utxt>false</feature.format.utxt>
+        <!-- EPS: PostScript vector image, for print workflows. -->
+        <feature.format.eps>false</feature.format.eps>
+        <!-- LaTeX/TikZ source to \input in a LaTeX document. Embeds a whole
+             XeTeX engine to measure text exactly like the CLI: about
+             11 MB. Leave it off unless you produce TikZ. -->
+        <feature.format.latex>false</feature.format.latex>
+        <!-- VDX: Microsoft Visio XML drawing. -->
+        <feature.format.vdx>false</feature.format.vdx>
+        <!-- HTML5: an HTML page drawing the diagram on a canvas. -->
+        <feature.format.html5>false</feature.format.html5>
+        <!-- Braille: PNG image of the diagram in braille dots. -->
+        <feature.format.braille>false</feature.format.braille>
+        <!-- PDF document (adds OpenPDF and the standard PDF font metrics). -->
+        <feature.format.pdf>false</feature.format.pdf>
+        <!-- XMI model export of class diagrams (UML tools import it). -->
+        <feature.format.xmi>false</feature.format.xmi>
+        <!-- SCXML state machine export of state diagrams. -->
+        <feature.format.scxml>false</feature.format.scxml>
+        <!-- GraphML graph export (yEd and similar tools). -->
+        <feature.format.graphml>false</feature.format.graphml>
+
+        <!-- ================================================================
+             EMBEDDED DATA: what the wasm carries so that documents work
+             without the host passing anything at render time.
+             ================================================================ -->
+        <!-- Fonts the wasm measures and draws text with, comma-separated:
+             built-in families (dejavu-sans, dejavu-sans-mono, dejavu-serif,
+             noto-emoji) and/or font FILES of the project (.ttf/.otf paths,
+             relative to the project root), or none.
+             Output identical to the CLI needs dejavu-sans,dejavu-sans-mono,
+             dejavu-serif (PlantUML's default, monospace and serif text).
+             Each DejaVu family is about 0.6 MB (4 faces), noto-emoji about
+             1.1 MB. A font file makes its family usable in documents
+             (skinparam defaultFontName, <font:...>) without the host
+             passing it; a font the host passes for the same family and
+             style wins. none: the host must pass every font at render
+             time (the smallest binary; text cannot be measured otherwise). -->
+        <feature.fonts.default>none</feature.fonts.default>
+        <!-- Raster images inside diagrams (<img:photo.jpg>): adds the JPEG
+             decoder (libjpeg). Off if your diagrams have no JPEG image. -->
+        <feature.embed.images>false</feature.embed.images>
+        <!-- Emoji in text: embeds the emoji glyphs (Twemoji by default,
+             CC-BY-4.0: credit required). https://plantuml.com/creole -->
+        <feature.embed.emoji>false</feature.embed.emoji>
+        <!-- With feature.embed.emoji: a folder of your own emoji SVG files
+             (<codepoint-hex>.svg, optional emoji.txt) instead of a set below,
+             e.g. for a license you prefer. Emoji then differ from the CLI.
+             Empty: the set below. -->
+        <feature.emoji.source></feature.emoji.source>
+        <!-- With feature.embed.emoji: twemoji (identical to the CLI,
+             CC-BY-4.0), fluent (MIT) or openmoji (CC-BY-SA-4.0). Fetch a
+             non-default set first: java build-tools/FetchEmojiSet.java <name>. -->
+        <feature.emoji.set>twemoji</feature.emoji.set>
+        <!-- With feature.embed.emoji: the SVG reader for the glyphs. auto is
+             right for every set; sax / nano only force one for experiments. -->
+        <feature.emoji.parser>auto</feature.emoji.parser>
+        <!-- PlantUML's standard library (C4, AWS, Azure, Kubernetes,
+             Office icons, ArchiMate sprites...: https://plantuml.com/stdlib),
+             included with !include <C4/C4_Container>: the libraries to
+             embed, comma-separated (e.g. c4,archimate; `make list` names them
+             with their license), all (about 8.9 MB), or none. A library not
+             embedded still works when the host passes its files at render
+             time. Some libraries have no clear license (the build's
+             licenses/LICENSE.md lists them). -->
+        <feature.embed.stdlib>none</feature.embed.stdlib>
+        <!-- Open Iconic icons in text: 223 small SVG icons, MIT.
+             https://plantuml.com/openiconic -->
+        <feature.embed.openiconic>false</feature.embed.openiconic>
+        <!-- Themes `!theme <name>` works with, comma-separated: names of
+             PlantUML's themes (`make list` shows them with their license),
+             theme FILES of the project (puml-theme-corp.puml or corp.puml
+             gives the theme corp), all, or none. A few KB each. A theme not
+             embedded still works when the host passes its file at render
+             time. https://plantuml.com/theme -->
+        <feature.embed.themes>none</feature.embed.themes>
+        <!-- Every text encoding the JDK knows (Shift_JIS, GBK, Big5,
+             windows-1252, KOI8-R...) for sources read with `-charset`. About
+             650 KB. Off: only UTF-8, UTF-16, ISO-8859-1 and US-ASCII; any
+             other -charset is refused. Leave it off if your sources are
+             UTF-8 (the normal case). https://plantuml.com/text-encoding -->
+        <feature.embed.charsets>false</feature.embed.charsets>
+        <!-- Translated labels PlantUML writes itself, e.g. regex diagrams
+             show "digit" instead of the raw \d token. Off: the raw tokens,
+             unlike the CLI. Small. -->
+        <feature.embed.i18n>false</feature.embed.i18n>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.teavm</groupId>
+            <artifactId>teavm-classlib</artifactId>
+            <version>${teavm.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <!-- PRISTINE upstream PlantUML (Maven Central, includes the teavm/*
+             package, checksum verified by Maven). The m2 jar is NEVER edited
+             in place: a build step (exec-maven-plugin, generate-sources phase)
+             produces a patched COPY of it in target/, from which the JS-only
+             classes unlinkable under WASI are removed (browser/*,
+             SvgGraphicsTeaVM, GraphVizjsTeaVMEngine, StringBounderTeaVM,
+             Emoji). That copy is fed to javac + TeaVM via scope=system. The
+             replacements (no-op / real shadows) live under src/main/java/ and
+             are traced in patches/MANIFEST.md (browser-jsonly-strip,
+             stringbounder-teavm-shadow, emoji-jsonly-shadow). See
+             build-tools/StripPlantumlDriver.java.
+             NB: do NOT use the old project's 'plantuml-teavm-patched' artifact
+             (polluted: stripped FileFormat.class, etc.). -->
+        <dependency>
+            <groupId>net.sourceforge.plantuml</groupId>
+            <artifactId>plantuml</artifactId>
+            <version>${plantuml.version}</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/.cache/build/plantuml-patched.jar</systemPath>
+        </dependency>
+        <!-- sfntly (pure Java): TTF metrics reader (head/hhea/hmtx/cmap) for
+             the default font DejaVu Sans. Irreducible core of the font
+             metrics. Consumed by org.plantumlwasm.shim.font.FontMetricsEmbed. -->
+        <dependency>
+            <groupId>com.jaredrummler</groupId>
+            <artifactId>sfntly</artifactId>
+            <version>1.0.1</version>
+        </dependency>
+        <!-- Google RE2/J - pure-Java linear-time regex engine (Thompson
+             NFA/DFA). Used where the TeaVM-ported java.util.regex engine
+             RECURSES one WASM call frame per scanned character in a group
+             quantifier (TGroupQuantifierSet.matches <->
+             DotAllSet/SupplRangeSet.matches) and overflows wasmi/typst's
+             ~128 KB host stack on medium-sized sources. re2j never recurses
+             per character and PRESERVES the pattern semantics (Perl syntax
+             WITHOUT backreferences or lookaheads - neither is used on our hot
+             paths), so the output stays byte-identical. Consumed by the
+             net/sourceforge/plantuml/emoji/SvgNanoParser shadow
+             (sprites/emoji, gated embed.stdlib) and net/sourceforge/plantuml/
+             code/ArobaseStringCompressor (<?plantuml-src?> metadata encoding,
+             ALWAYS-active path). See patches/MANIFEST.md (re2j-shadows). -->
+        <dependency>
+            <groupId>com.google.re2j</groupId>
+            <artifactId>re2j</artifactId>
+            <version>1.8</version>
+        </dependency>
+        <!-- PNGJ: pure-Java PNG encoder/decoder (no AWT/ImageIO), for the
+             SImageIO shadow of the feature.embed.images axis. Used for the PNG
+             re-encode of a libjpeg-decoded JPEG + inline PNG decode (a
+             host-provided PNG passes through VERBATIM, without PNGJ). OFF: the
+             wasm contains NO PNGJ symbol - TeaVM prunes the decodePng/write
+             bodies (the only paths touching PNGJ) because `<img:>` is never
+             resolved (AtomImg.create short-circuits on EMBED_IMAGES=false).
+             Verified: 0 hjg/pngj symbols in the OFF wasm. -->
+        <dependency>
+            <groupId>ar.com.hjg</groupId>
+            <artifactId>pngj</artifactId>
+            <version>2.1.0</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- NB: the build configuration lives in the NAMED builds
+                 (configs/<name>.properties, complete), read by
+                 build-tools/Build.java which passes every key as -Dfeature.*
+                 (user properties -> take precedence over the placeholders
+                 above). A properties-maven plugin canNOT play this role: the
+                 ${feature.*} defined in <properties> are interpolated at model
+                 load, before any execution. -->
+            <!-- Produces the patched jar copy: the PRISTINE m2 jar stripped of
+                 the JS-only classes unlinkable under WASI. Runs in
+                 generate-sources, BEFORE compile/teavm. The m2 jar is never
+                 modified. See build-tools/StripPlantumlDriver.java. -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.5.1</version>
+                <executions>
+                    <!-- Generates BuildConfig.java from the template + the
+                         feature.* (static final constants -> TeaVM
+                         tree-shaking). The target is gitignored (generated
+                         output). Java port (source-launch, `java File.java`
+                         with no separate compilation) of the old
+                         gen_build_config.sh. See BuildConfigGenerator.java. -->
+                    <!-- Provenance gate, run on EVERY build: materializes derived
+                         sources from pinned origins + committed diffs, and REFUSES the
+                         build on any undeclared/unpinned/drifted source. See
+                         patches/upstream/ and build-tools/ProvenanceGate.java. -->
+                    <execution>
+                        <id>provenance-gate</id>
+                        <phase>generate-sources</phase>
+                        <goals><goal>exec</goal></goals>
+                        <configuration>
+                            <executable>java</executable>
+                            <arguments>
+                                <argument>${project.basedir}/build-tools/ProvenanceGate.java</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+                    <!-- Resource generators: ONE JVM for the historical blocks
+                         (GeneratorsDriver, per-generator stamp; separate execs
+                         cost ~1 s of JVM startup each). Each "gen <Main>"
+                         section carries the arguments of the old block of the
+                         same name. -->
+                    <execution>
+                        <id>gen-all-resources</id>
+                        <phase>generate-sources</phase>
+                        <goals><goal>exec</goal></goals>
+                        <configuration>
+                            <executable>java</executable>
+                            <!-- Settings read by a single generator, passed by environment:
+                                 EMOJI_SET / EMOJI_SOURCE (EmojiDataGenerator).
+                                 GeneratorsDriver signs them as inputs. -->
+                            <environmentVariables>
+                                <EMOJI_SET>${feature.emoji.set}</EMOJI_SET>
+                                <EMOJI_SOURCE>${feature.emoji.source}</EMOJI_SOURCE>
+                            </environmentVariables>
+                            <arguments>
+                                <argument>${project.basedir}/build-tools/GeneratorsDriver.java</argument>
+                                <argument>--gen</argument>
+                                <argument>BuildConfigGenerator</argument>
+                                <argument>${project.build.directory}/generated-sources/wasm/org/plantumlwasm/config/BuildConfig.java</argument>
+                                <argument>${feature.factory.sequence}</argument>
+                                <argument>${feature.factory.activity}</argument>
+                                <argument>${feature.factory.state}</argument>
+                                <argument>${feature.format.svg}</argument>
+                                <argument>${feature.format.png}</argument>
+                                <argument>${feature.fonts.default}</argument>
+                                <argument>${feature.embed.images}</argument>
+                                <argument>${feature.embed.emoji}</argument>
+                                <argument>${feature.embed.stdlib}</argument>
+                                <argument>${feature.embed.openiconic}</argument>
+                                <argument>${feature.factory.mindmap}</argument>
+                                <argument>${feature.factory.wbs}</argument>
+                                <argument>${feature.factory.timing}</argument>
+                                <argument>${feature.factory.nwdiag}</argument>
+                                <argument>${feature.factory.salt}</argument>
+                                <argument>${feature.factory.ebnf}</argument>
+                                <argument>${feature.factory.regex}</argument>
+                                <argument>${feature.factory.class}</argument>
+                                <argument>${feature.factory.object}</argument>
+                                <argument>${feature.factory.component}</argument>
+                                <argument>${feature.factory.deployment}</argument>
+                                <argument>${feature.factory.usecase}</argument>
+                                <argument>${feature.factory.er}</argument>
+                                <argument>${feature.factory.json}</argument>
+                                <argument>${feature.factory.yaml}</argument>
+                                <argument>${feature.factory.chart}</argument>
+                                <argument>${feature.factory.activitylegacy}</argument>
+                                <argument>${feature.factory.archimate}</argument>
+                                <argument>${feature.factory.gantt}</argument>
+                                <argument>${feature.embed.i18n}</argument>
+                                <argument>${feature.format.atxt}</argument>
+                                <argument>${feature.format.utxt}</argument>
+                                <argument>${feature.format.eps}</argument>
+                                <argument>${feature.format.latex}</argument>
+                                <argument>${feature.format.vdx}</argument>
+                                <argument>${feature.format.html5}</argument>
+                                <argument>${feature.format.braille}</argument>
+                                <argument>${feature.format.pdf}</argument>
+                                <argument>${feature.format.xmi}</argument>
+                                <argument>${feature.format.scxml}</argument>
+                                <argument>${feature.format.graphml}</argument>
+                                <argument>${feature.emoji.set}</argument>
+                                <argument>${feature.emoji.parser}</argument>
+                                <argument>${feature.embed.themes}</argument>
+                                <argument>${feature.crash.qrcode}</argument>
+                                <argument>--gen</argument>
+                                <argument>OpenIconicDataGenerator</argument>
+                                <argument>${settings.localRepository}/net/sourceforge/plantuml/plantuml/${plantuml.version}/plantuml-${plantuml.version}.jar</argument>
+                                <argument>${project.build.directory}/generated-sources/wasm/org/plantumlwasm/embed/OpenIconicData.java</argument>
+                                <argument>${feature.embed.openiconic}</argument>
+                                <argument>--gen</argument>
+                                <argument>ThemeDataGenerator</argument>
+                                <argument>${settings.localRepository}/net/sourceforge/plantuml/plantuml/${plantuml.version}/plantuml-${plantuml.version}.jar</argument>
+                                <argument>${project.build.directory}/generated-sources/wasm/org/plantumlwasm/embed/ThemeData.java</argument>
+                                <argument>${feature.embed.themes}</argument>
+                                <argument>--gen</argument>
+                                <argument>UserFontDataGenerator</argument>
+                                <argument>${project.build.directory}/generated-sources/wasm/org/plantumlwasm/embed/UserFontData.java</argument>
+                                <argument>${feature.fonts.default}</argument>
+                                <argument>--gen</argument>
+                                <argument>AfmDataGenerator</argument>
+                                <argument>${settings.localRepository}/net/sourceforge/plantuml/plantuml/${plantuml.version}/plantuml-${plantuml.version}.jar</argument>
+                                <argument>${project.build.directory}/generated-sources/wasm/org/plantumlwasm/embed/AfmData.java</argument>
+                                <argument>${feature.format.pdf}</argument>
+                                <argument>--gen</argument>
+                                <argument>CharsetTablesGenerator</argument>
+                                <argument>${project.build.directory}/generated-sources/wasm/org/plantumlwasm/embed/CharsetData.java</argument>
+                                <argument>${feature.embed.charsets}</argument>
+                                <argument>--gen</argument>
+                                <argument>CharsetPortGenerator</argument>
+                                <argument>${project.build.directory}/generated-sources/wasm/org/plantumlwasm/embed/PortedCharsets.java</argument>
+                                <argument>${feature.embed.charsets}</argument>
+                                <argument>--gen</argument>
+                                <argument>VersionImagesGenerator</argument>
+                                <argument>${settings.localRepository}/net/sourceforge/plantuml/plantuml/${plantuml.version}/plantuml-${plantuml.version}.jar</argument>
+                                <argument>${project.build.directory}/generated-sources/wasm/org/plantumlwasm/embed/VersionImagesData.java</argument>
+                                <argument>${feature.factory.misc}</argument>
+                                <argument>--gen</argument>
+                                <argument>DedicationDataGenerator</argument>
+                                <argument>${settings.localRepository}/net/sourceforge/plantuml/plantuml/${plantuml.version}/plantuml-${plantuml.version}.jar</argument>
+                                <argument>${project.build.directory}/generated-sources/wasm/org/plantumlwasm/embed/DedicationData.java</argument>
+                                <argument>${feature.factory.misc}</argument>
+                                <argument>${feature.misc.dedication}</argument>
+                                <argument>--gen</argument>
+                                <argument>JlmDataGenerator</argument>
+                                <argument>${settings.localRepository}/net/sourceforge/plantuml/plantuml/${plantuml.version}/plantuml-${plantuml.version}.jar</argument>
+                                <argument>${project.build.directory}/generated-sources/wasm/org/plantumlwasm/embed/JlmData.java</argument>
+                                <argument>${feature.factory.math}</argument>
+                                <argument>--gen</argument>
+                                <argument>XetexPackDataGenerator</argument>
+                                <argument>${project.build.directory}/generated-sources/wasm/org/plantumlwasm/embed/XetexPackData.java</argument>
+                                <argument>${feature.format.latex}</argument>
+                                <argument>.cache/build/xetex-emcc/run</argument>
+                                <argument>--gen</argument>
+                                <argument>UBidiDataGenerator</argument>
+                                <argument>${project.build.directory}/generated-sources/wasm/org/plantumlwasm/embed/UBidiData.java</argument>
+                                <argument>${feature.format.png}</argument>
+                                <argument>${project.build.directory}/generated-sources/upstream/org/plantumlwasm/shim/icu/impl/data/ubidi.icu</argument>
+                                <argument>--gen</argument>
+                                <argument>ArchimateSpriteDataGenerator</argument>
+                                <argument>${settings.localRepository}/net/sourceforge/plantuml/plantuml/${plantuml.version}/plantuml-${plantuml.version}.jar</argument>
+                                <argument>${project.build.directory}/generated-sources/wasm/org/plantumlwasm/embed/ArchimateSpriteData.java</argument>
+                                <argument>${feature.embed.stdlib}</argument>
+                                <argument>--gen</argument>
+                                <argument>StdlibDataGenerator</argument>
+                                <argument>${settings.localRepository}/net/sourceforge/plantuml/plantuml/${plantuml.version}/plantuml-${plantuml.version}.jar</argument>
+                                <argument>${project.build.directory}/generated-sources/wasm/org/plantumlwasm/embed/StdlibData.java</argument>
+                                <argument>${feature.embed.stdlib}</argument>
+                                <argument>--gen</argument>
+                                <argument>I18nDataGenerator</argument>
+                                <argument>${settings.localRepository}/net/sourceforge/plantuml/plantuml/${plantuml.version}/plantuml-${plantuml.version}.jar</argument>
+                                <argument>${project.build.directory}/generated-sources/wasm/org/plantumlwasm/embed/I18nData.java</argument>
+                                <argument>${feature.embed.i18n}</argument>
+                                <argument>--gen</argument>
+                                <argument>EmojiDataGenerator</argument>
+                                <argument>${settings.localRepository}/net/sourceforge/plantuml/plantuml/${plantuml.version}/plantuml-${plantuml.version}.jar</argument>
+                                <argument>${project.build.directory}/generated-sources/wasm/org/plantumlwasm/embed/EmojiData.java</argument>
+                                <argument>${feature.embed.emoji}</argument>
+                                <argument>--gen</argument>
+                                <argument>FontDataGenerator</argument>
+                                <argument>--all</argument>
+                                <argument>${project.basedir}/.cache/build/fonts</argument>
+                                <argument>--gen</argument>
+                                <argument>FontDataGenerator</argument>
+                                <argument>${project.basedir}/tests/fonts/NotoEmoji-Regular.ttf</argument>
+                                <argument>NotoEmojiData</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+                    <!-- Generates OpenIconicData.java (openiconic embed). ON ->
+                         the pristine jar's 223 SVGs; OFF -> empty stub (no byte
+                         in the wasm). Gitignored target. See
+                         build-tools/OpenIconicDataGenerator.java. -->
+                    <!-- Generates ArchimateSpriteData.java (sprites embed). ON ->
+                         all the pristine jar's sprites/** (~211 KB, archimate
+                         SVG+PNG); OFF -> empty stub. Gated feature.embed.stdlib.
+                         See build-tools/ArchimateSpriteDataGenerator.java. -->
+                    <!-- Generates StdlibData.java (stdlib .spm embed). ON ->
+                         the libraries feature.embed.stdlib lists; none -> empty stub.
+                         Gated feature.embed.stdlib. See
+                         build-tools/StdlibDataGenerator.java. -->
+                    <!-- Generates I18nData.java (i18n embed). ON -> all the
+                         pristine jar's i18n*.properties bundles (localized
+                         ebnf.* labels); OFF -> empty stub (no byte in the
+                         wasm). Gitignored target. See I18nDataGenerator.java. -->
+                    <!-- Generates EmojiData.java (emoji embed). ON -> the
+                         pristine jar's 1174 emoji SVGs + shortcut->codepoint map
+                         ("<:name:>" -> SVG <path>); OFF -> empty stub (no byte
+                         in the wasm). Gitignored target. See
+                         build-tools/EmojiDataGenerator.java. -->
+                    <!-- Generates the 12 DejaVu font classes
+                         (shim/font/*Data.java + .res.bin) from
+                         .cache/build/fonts/*.ttf. Compression via the native
+                         brotli CLI (build-brotli-cli.sh, cached), per-font
+                         cache (skip if .res.bin up to date). Gitignored
+                         (generated) targets. See
+                         build-tools/FontDataGenerator.java. -->
+                    <!-- Generates NotoEmojiData
+                         (shim/font/NotoEmojiData.{java,res.bin}) from the
+                         vendored font tests/fonts/NotoEmoji-Regular.ttf. ALWAYS
+                         generated (like the DejaVu) but INCLUDED only if
+                         referenced, gate BuildConfig.FONT_NOTO_EMOJI (the
+                         `noto-emoji` token of feature.fonts.default) ->
+                         tree-shaken otherwise. Per-font cache. -->
+                    <execution>
+                        <id>strip-plantuml-jsonly</id>
+                        <phase>generate-sources</phase>
+                        <goals><goal>exec</goal></goals>
+                        <configuration>
+                            <executable>java</executable>
+                            <arguments>
+                                <argument>${project.basedir}/build-tools/StripPlantumlDriver.java</argument>
+                                <argument>${settings.localRepository}/net/sourceforge/plantuml/plantuml/${plantuml.version}/plantuml-${plantuml.version}.jar</argument>
+                                <argument>${project.basedir}/.cache/build/plantuml-patched.jar</argument>
+                                <argument>${feature.factory.sequence}</argument>
+                                <argument>${feature.factory.activity}</argument>
+                                <argument>${feature.factory.state}</argument>
+                                <argument>${feature.format.svg}</argument>
+                                <argument>${feature.format.png}</argument>
+                                <argument>${feature.factory.mindmap}</argument>
+                                <argument>${feature.factory.wbs}</argument>
+                                <argument>${feature.factory.timing}</argument>
+                                <argument>${feature.factory.nwdiag}</argument>
+                                <argument>${feature.factory.salt}</argument>
+                                <argument>${feature.factory.ebnf}</argument>
+                                <argument>${feature.factory.regex}</argument>
+                                <argument>${feature.factory.class}</argument>
+                                <argument>${feature.factory.object}</argument>
+                                <argument>${feature.factory.component}</argument>
+                                <argument>${feature.factory.deployment}</argument>
+                                <argument>${feature.factory.usecase}</argument>
+                                <argument>${feature.factory.er}</argument>
+                                <argument>${feature.factory.json}</argument>
+                                <argument>${feature.factory.yaml}</argument>
+                                <argument>${feature.factory.chart}</argument>
+                                <argument>${feature.factory.activitylegacy}</argument>
+                                <argument>${feature.factory.archimate}</argument>
+                                <argument>${feature.factory.gantt}</argument>
+                                <argument>${feature.embed.openiconic}</argument>
+                                <argument>${feature.embed.stdlib}</argument>
+                                <argument>${feature.embed.i18n}</argument>
+                                <argument>${feature.embed.emoji}</argument>
+                                <argument>${feature.embed.images}</argument>
+                                <argument>${feature.layout.smetana}</argument>
+                                <!-- Additional format axes (args 33+);
+                                     svg/png stay at positions 6/7. -->
+                                <argument>${feature.format.atxt}</argument>
+                                <argument>${feature.format.utxt}</argument>
+                                <argument>${feature.format.eps}</argument>
+                                <argument>${feature.format.latex}</argument>
+                                <argument>${feature.format.vdx}</argument>
+                                <argument>${feature.format.html5}</argument>
+                                <argument>${feature.format.braille}</argument>
+                                <argument>${feature.format.pdf}</argument>
+                                <argument>${feature.format.xmi}</argument>
+                                <argument>${feature.format.scxml}</argument>
+                                <argument>${feature.format.graphml}</argument>
+                                <!-- arg 44: utility/egg factories (colors/emoji/
+                                     creole/...), OFF by default. Only touches the
+                                     strip's keep set (no runtime BuildConfig flag). -->
+                                <argument>${feature.factory.misc}</argument>
+                                <!-- args 45..49: factories-100 work -->
+                                <argument>${feature.factory.board}</argument>
+                                <argument>${feature.factory.bpm}</argument>
+                                <argument>${feature.factory.git}</argument>
+                                <argument>${feature.factory.files}</argument>
+                                <argument>${feature.factory.hcl}</argument>
+                                <argument>${feature.factory.dot}</argument>
+                                <argument>${feature.factory.math}</argument>
+                                <argument>${feature.factory.ditaa}</argument>
+                                <argument>${feature.misc.apple2}</argument>
+                                <argument>${feature.misc.charlie}</argument>
+                                <argument>${feature.misc.dedication}</argument>
+                                <argument>${feature.misc.egg}</argument>
+                                <argument>${feature.misc.path}</argument>
+                                <argument>${feature.misc.rip}</argument>
+                                <argument>${feature.misc.sudoku}</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <!-- Additional source roots, both under target/ (nothing derived
+                 or generated is committed). The PlantUML overlays (modified
+                 source copies that win at link by identical FQN, PATCH
+                 category) are MATERIALIZED there by ProvenanceGate from
+                 patches/upstream/; the location says the category:
+                 src/main/java = our code (GLUE), generated-sources/upstream =
+                 patches on upstream. Compiled together into target/classes ->
+                 they take precedence over the jar. -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <version>3.6.0</version>
+                <executions>
+                    <execution>
+                        <id>add-overlay-source</id>
+                        <phase>generate-sources</phase>
+                        <goals><goal>add-source</goal></goals>
+                        <configuration>
+                            <sources>
+                                <!-- Materialized derived sources (ProvenanceGate):
+                                     pinned origins + committed diffs, patches/upstream/. -->
+                                <source>${project.build.directory}/generated-sources/upstream</source>
+                                <!-- GENERATED sources (BuildConfig + *Data
+                                     bridges): under target/ like any build
+                                     product, never in src/ (100% hand-written
+                                     and committed). The generators' stamps also
+                                     live under target/: mvn clean removes
+                                     outputs AND stamps together. -->
+                                <source>${project.build.directory}/generated-sources/wasm</source>
+                            </sources>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration>
+                    <source>${java.version}</source>
+                    <target>${java.version}</target>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.teavm</groupId>
+                <artifactId>teavm-maven-plugin</artifactId>
+                <version>${teavm.version}</version>
+                <executions>
+                    <execution>
+                        <goals><goal>compile</goal></goals>
+                        <configuration>
+                            <mainClass>org.plantumlwasm.WasmEntry</mainClass>
+                            <targetDirectory>${project.build.directory}/webapp</targetDirectory>
+                            <targetFileName>plantuml</targetFileName>
+                            <targetType>WEBASSEMBLY_WASI</targetType>
+                            <optimizationLevel>${teavm.optimizationLevel}</optimizationLevel>
+                            <minifying>false</minifying>
+                            <minHeapSize>128</minHeapSize>
+                            <maxHeapSize>1024</maxHeapSize>
+                            <properties>
+                                <java.util.Locale.default>en_US</java.util.Locale.default>
+                                <!-- TeaVM compiles the requested CLDR locales.
+                                     By default TeaVM only includes `en` (size),
+                                     hence English day/month names for
+                                     `language de/ja/zh/ko` (gantt 091-094: ours
+                                     Su/Mo/Tu vs ref So/Mo/Di). We embed the
+                                     corpus locales so
+                                     java.time.DayOfWeek/Month.getDisplayName is
+                                     byte-identical to the CLI. -->
+                                <java.util.Locale.available>en_US,de,ja,zh,ko,fr</java.util.Locale.available>
+                            </properties>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

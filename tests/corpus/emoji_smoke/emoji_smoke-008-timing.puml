@@ -1,0 +1,10 @@
+@startuml
+robust "User <:smile:>" as U
+clock "Clock" as C with period 50
+@0
+U is Idle
+@100
+U is Active
+@200
+U is Idle
+@enduml

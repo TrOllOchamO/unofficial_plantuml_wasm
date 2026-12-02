@@ -1,0 +1,5 @@
+# <sha256:16 pristine> <sha256:16 after patch> <upstream path> -> <materialized path>
+3946530ab14eebb8 ba79135950ae0e76 jlatexmath/src/main/java/org/scilab/forge/jlatexmath/MacroInfo.java -> org/scilab/forge/jlatexmath/MacroInfo.java
+2d1c7b2f6acbf23c ae51bb48d61ec41a jlatexmath/src/main/java/org/scilab/forge/jlatexmath/JavaFontRenderingBox.java -> org/scilab/forge/jlatexmath/JavaFontRenderingBox.java
+9cae3cebebfe333d 0b3a09299cc31a0e jlatexmath/src/main/java/org/scilab/forge/jlatexmath/DefaultTeXFontParser.java -> org/scilab/forge/jlatexmath/DefaultTeXFontParser.java
+829b20808d55bbb7 fea4aaabdf02052d jlatexmath/src/main/java/org/scilab/forge/jlatexmath/TeXFormula.java -> org/scilab/forge/jlatexmath/TeXFormula.java

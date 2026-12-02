@@ -1,0 +1,5 @@
+@startuml
+' Familles LOGIQUES (mappées DejaVu des deux côtés) + Noto Emoji
+Alice -> Bob : <font:Serif>serif</font> <font:SansSerif>sans</font> <font:Monospaced>mono</font>
+Bob --> Alice : <font:Noto Emoji><U+1F527></font> emoji fonte
+@enduml

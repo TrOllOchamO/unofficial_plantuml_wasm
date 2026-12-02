@@ -1,0 +1,20 @@
+x\ y
+a\ \ b
+\text{abc}
+\text{AVATAR}
+\text{ffi fl}
+\text{Hello, World!}
+\text{Größe à côté}
+\mbox{if } x>0
+\textbf{bold} + \textit{it} + \texttt{tt}
+\textsf{sans} \textrm{rm}
+x_{\text{max}} + y^{\text{min}}
+\text{rate} = \frac{\text{count}}{\text{time}}
+\operatorname{sinc}(x)
+\mathrm{d}x\quad \text{ and }\quad \mathrm{e}^{i\pi}
+\hbox{A--B---C}
+\sqrt{\text{area}}
+\left(\text{a} + \text{b}\right)
+\text{$x$ inside}
+\underbrace{a+b}_{\text{sum}}
+\text{\textbf{mixed} \emph{styles}}

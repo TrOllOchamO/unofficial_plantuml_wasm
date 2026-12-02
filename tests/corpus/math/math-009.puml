@@ -1,0 +1,5 @@
+@startuml
+class Broken {
+  {field} <latex>\frac{a}</latex>
+}
+@enduml

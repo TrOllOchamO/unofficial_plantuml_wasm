@@ -1,0 +1,6 @@
+@startuml
+skinparam style strictuml
+Bob -> Alice : hello
+...
+Alice -> Bob : ok
+@enduml

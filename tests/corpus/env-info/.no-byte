@@ -1,0 +1,12 @@
+ENVIRONMENT family with PARTIAL byte scope (marker read by
+MeasureAll/GenRefs/GenGallery/Compare).
+
+The `exclude: <name>` lines list the entries OUTSIDE the byte scope: their
+wasm output DIFFERS from the CLI by nature (runtime information). They are
+still rendered and visually inspected in the gallery (ENV status, CLI model
+side by side). The OTHER entries of the family are counted under normal
+byte identity: since the font-universe alignment (fonts.conf without the
+system include + logical families in the GraphicsEnvironment shim),
+`listfonts` is deterministic and byte-identical to the CLI.
+
+exclude: env-info-001

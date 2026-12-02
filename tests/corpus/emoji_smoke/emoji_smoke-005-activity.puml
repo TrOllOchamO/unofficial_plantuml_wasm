@@ -1,0 +1,10 @@
+@startuml
+start
+:Load config <:bulb:>;
+if (valid?) then (yes <:heavy_check_mark:>)
+  :Proceed <:thumbsup:>;
+else (no <:warning:>)
+  :Abort <:heart:>;
+endif
+stop
+@enduml

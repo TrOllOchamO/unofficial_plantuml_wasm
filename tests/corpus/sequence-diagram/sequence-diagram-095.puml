@@ -1,0 +1,5 @@
+@startuml
+title A deliberately very long single line of text to stress the floating-point pen accumulation of the glyph blitter across many advances
+Alice -> Bob : The quick brown fox jumps over the lazy dog while pack my box with five dozen liquor jugs and sphinx of black quartz judge my vow, then waltz bad nymph for quick jigs vex, iiiiiiiiiillllllllll 0.000000001111111111
+Bob --> Alice : <i>italic thin iiiii lllll fffff jjjjj</i> <b>then bold wide MMMMM WWWWW</b> mixed with normal glyphs to vary the fractional advances accumulated along the pen
+@enduml

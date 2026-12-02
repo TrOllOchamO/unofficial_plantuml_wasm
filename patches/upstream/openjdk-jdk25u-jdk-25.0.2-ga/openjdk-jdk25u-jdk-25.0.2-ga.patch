@@ -1,0 +1,1713 @@
+--- a/org/plantumlwasm/port/nio/cs/ArrayDecoder.java
++++ b/org/plantumlwasm/port/nio/cs/ArrayDecoder.java
+@@ -1,3 +1,4 @@
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/java.base/share/classes/sun/nio/cs/ArrayDecoder.java sha256:63bfd96dc48fd43a
+ /*
+  * Copyright (c) 2009, 2019, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -23,7 +24,7 @@
+  * questions.
+  */
+ 
+-package sun.nio.cs;
++package org.plantumlwasm.port.nio.cs;
+ 
+ /*
+  * FastPath byte[]->char[] decoder, REPLACE on malformed or
+diff --git a/org/plantumlwasm/port/nio/cs/ArrayEncoder.java b/org/plantumlwasm/port/nio/cs/ArrayEncoder.java
+--- a/org/plantumlwasm/port/nio/cs/ArrayEncoder.java
++++ b/org/plantumlwasm/port/nio/cs/ArrayEncoder.java
+@@ -1,3 +1,4 @@
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/java.base/share/classes/sun/nio/cs/ArrayEncoder.java sha256:0b1cf7dd830a5532
+ /*
+  * Copyright (c) 2009, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -23,7 +24,7 @@
+  * questions.
+  */
+ 
+-package sun.nio.cs;
++package org.plantumlwasm.port.nio.cs;
+ 
+ /*
+  * FastPath char[]/byte[] -> byte[] encoder, REPLACE on malformed input or
+diff --git a/org/plantumlwasm/port/nio/cs/CharsetMapping.java b/org/plantumlwasm/port/nio/cs/CharsetMapping.java
+--- a/org/plantumlwasm/port/nio/cs/CharsetMapping.java
++++ b/org/plantumlwasm/port/nio/cs/CharsetMapping.java
+@@ -1,3 +1,4 @@
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/java.base/share/classes/sun/nio/cs/CharsetMapping.java sha256:b09398b91ddb54da
+ /*
+  * Copyright (c) 2008, 2024, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -23,7 +24,7 @@
+  * questions.
+  */
+ 
+-package sun.nio.cs;
++package org.plantumlwasm.port.nio.cs;
+ 
+ import java.io.InputStream;
+ import java.io.IOException;
+diff --git a/org/plantumlwasm/port/nio/cs/DelegatableDecoder.java b/org/plantumlwasm/port/nio/cs/DelegatableDecoder.java
+--- a/org/plantumlwasm/port/nio/cs/DelegatableDecoder.java
++++ b/org/plantumlwasm/port/nio/cs/DelegatableDecoder.java
+@@ -1,3 +1,4 @@
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/java.base/share/classes/sun/nio/cs/DelegatableDecoder.java sha256:f7a62918ccd2ccef
+ /*
+  * Copyright (c) 2004, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -23,7 +24,7 @@
+  * questions.
+  */
+ 
+-package sun.nio.cs;
++package org.plantumlwasm.port.nio.cs;
+ 
+ import java.nio.ByteBuffer;
+ import java.nio.CharBuffer;
+diff --git a/org/plantumlwasm/port/nio/cs/DoubleByte.java b/org/plantumlwasm/port/nio/cs/DoubleByte.java
+--- a/org/plantumlwasm/port/nio/cs/DoubleByte.java
++++ b/org/plantumlwasm/port/nio/cs/DoubleByte.java
+@@ -1,3 +1,4 @@
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/java.base/share/classes/sun/nio/cs/DoubleByte.java sha256:d18b25e531dbc253
+ /*
+  * Copyright (c) 2009, 2025, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -23,7 +24,7 @@
+  * questions.
+  */
+ 
+-package sun.nio.cs;
++package org.plantumlwasm.port.nio.cs;
+ 
+ import java.nio.ByteBuffer;
+ import java.nio.CharBuffer;
+@@ -33,10 +34,8 @@ import java.nio.charset.CharsetEncoder;
+ import java.nio.charset.CoderResult;
+ import java.util.Arrays;
+ 
+-import jdk.internal.access.JavaLangAccess;
+-import jdk.internal.access.SharedSecrets;
+ 
+-import static sun.nio.cs.CharsetMapping.*;
++import static org.plantumlwasm.port.nio.cs.CharsetMapping.*;
+ 
+ /*
+  * Four types of "DoubleByte" charsets are implemented in this class
+@@ -109,7 +108,6 @@ public class DoubleByte {
+         Arrays.fill(B2C_UNMAPPABLE, UNMAPPABLE_DECODING);
+     }
+ 
+-    private static final JavaLangAccess JLA = SharedSecrets.getJavaLangAccess();
+ 
+     public static class Decoder extends CharsetDecoder
+                                 implements DelegatableDecoder, ArrayDecoder
+@@ -168,7 +166,7 @@ public class DoubleByte {
+ 
+             try {
+                 if (isASCIICompatible) {
+-                    int n = JLA.uncheckedDecodeASCII(sa, sp, da, dp, Math.min(dl - dp, sl - sp));
++                    int n = org.plantumlwasm.runtime.AsciiBulk.decodeAscii(sa, sp, da, dp, Math.min(dl - dp, sl - sp));
+                     dp += n;
+                     sp += n;
+                 }
+@@ -600,7 +598,7 @@ public class DoubleByte {
+ 
+             try {
+                 if (isASCIICompatible) {
+-                    int n = JLA.uncheckedEncodeASCII(sa, sp, da, dp, Math.min(dl - dp, sl - sp));
++                    int n = org.plantumlwasm.runtime.AsciiBulk.encodeAscii(sa, sp, da, dp, Math.min(dl - dp, sl - sp));
+                     sp += n;
+                     dp += n;
+                 }
+@@ -686,7 +684,7 @@ public class DoubleByte {
+             int dp = 0;
+             int sl = sp + len;
+             if (isASCIICompatible) {
+-                int n = JLA.uncheckedEncodeASCII(src, sp, dst, dp, len);
++                int n = org.plantumlwasm.runtime.AsciiBulk.encodeAscii(src, sp, dst, dp, len);
+                 sp += n;
+                 dp += n;
+             }
+diff --git a/org/plantumlwasm/port/nio/cs/HistoricallyNamedCharset.java b/org/plantumlwasm/port/nio/cs/HistoricallyNamedCharset.java
+--- a/org/plantumlwasm/port/nio/cs/HistoricallyNamedCharset.java
++++ b/org/plantumlwasm/port/nio/cs/HistoricallyNamedCharset.java
+@@ -1,3 +1,4 @@
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/java.base/share/classes/sun/nio/cs/HistoricallyNamedCharset.java sha256:8911f32eee185e1f
+ /*
+  * Copyright (c) 2000, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -23,7 +24,7 @@
+  * questions.
+  */
+ 
+-package sun.nio.cs;
++package org.plantumlwasm.port.nio.cs;
+ 
+ 
+ public interface HistoricallyNamedCharset {
+diff --git a/org/plantumlwasm/port/nio/cs/SingleByte.java b/org/plantumlwasm/port/nio/cs/SingleByte.java
+--- a/org/plantumlwasm/port/nio/cs/SingleByte.java
++++ b/org/plantumlwasm/port/nio/cs/SingleByte.java
+@@ -1,3 +1,4 @@
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/java.base/share/classes/sun/nio/cs/SingleByte.java sha256:2186ffb73afa3b64
+ /*
+  * Copyright (c) 2008, 2025, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -23,10 +24,8 @@
+  * questions.
+  */
+ 
+-package sun.nio.cs;
++package org.plantumlwasm.port.nio.cs;
+ 
+-import jdk.internal.access.JavaLangAccess;
+-import jdk.internal.access.SharedSecrets;
+ 
+ import java.nio.Buffer;
+ import java.nio.ByteBuffer;
+@@ -36,7 +35,7 @@ import java.nio.charset.CharsetDecoder;
+ import java.nio.charset.CharsetEncoder;
+ import java.nio.charset.CoderResult;
+ 
+-import static sun.nio.cs.CharsetMapping.*;
++import static org.plantumlwasm.port.nio.cs.CharsetMapping.*;
+ 
+ public class SingleByte
+ {
+@@ -49,7 +48,6 @@ public class SingleByte
+         return cr;
+     }
+ 
+-    private static final JavaLangAccess JLA = SharedSecrets.getJavaLangAccess();
+ 
+     public static final class Decoder extends CharsetDecoder
+                                       implements ArrayDecoder {
+@@ -95,7 +93,7 @@ public class SingleByte
+             }
+ 
+             if (isASCIICompatible) {
+-                int n = JLA.uncheckedDecodeASCII(sa, sp, da, dp, Math.min(dl - dp, sl - sp));
++                int n = org.plantumlwasm.runtime.AsciiBulk.decodeAscii(sa, sp, da, dp, Math.min(dl - dp, sl - sp));
+                 sp += n;
+                 dp += n;
+             }
+@@ -217,7 +215,7 @@ public class SingleByte
+             int len = Math.min(dl - dp, sl - sp);
+ 
+             if (isASCIICompatible) {
+-                int n = JLA.uncheckedEncodeASCII(sa, sp, da, dp, len);
++                int n = org.plantumlwasm.runtime.AsciiBulk.encodeAscii(sa, sp, da, dp, len);
+                 sp += n;
+                 dp += n;
+                 len -= n;
+diff --git a/org/plantumlwasm/port/nio/cs/Surrogate.java b/org/plantumlwasm/port/nio/cs/Surrogate.java
+--- a/org/plantumlwasm/port/nio/cs/Surrogate.java
++++ b/org/plantumlwasm/port/nio/cs/Surrogate.java
+@@ -1,3 +1,4 @@
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/java.base/share/classes/sun/nio/cs/Surrogate.java sha256:276345773be1bc8e
+ /*
+  * Copyright (c) 2000, 2010, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -23,7 +24,7 @@
+  * questions.
+  */
+ 
+-package sun.nio.cs;
++package org.plantumlwasm.port.nio.cs;
+ 
+ import java.nio.CharBuffer;
+ import java.nio.charset.CoderResult;
+diff --git a/org/plantumlwasm/port/nio/cs/US_ASCII.java b/org/plantumlwasm/port/nio/cs/US_ASCII.java
+--- a/org/plantumlwasm/port/nio/cs/US_ASCII.java
++++ b/org/plantumlwasm/port/nio/cs/US_ASCII.java
+@@ -1,3 +1,4 @@
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/java.base/share/classes/sun/nio/cs/US_ASCII.java sha256:e3d12cc6c0a50dd8
+ /*
+  * Copyright (c) 2000, 2025, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -23,10 +24,8 @@
+  * questions.
+  */
+ 
+-package sun.nio.cs;
++package org.plantumlwasm.port.nio.cs;
+ 
+-import jdk.internal.access.JavaLangAccess;
+-import jdk.internal.access.SharedSecrets;
+ 
+ import java.nio.ByteBuffer;
+ import java.nio.CharBuffer;
+@@ -61,7 +60,6 @@ public class US_ASCII
+         return new Encoder(this);
+     }
+ 
+-    private static final JavaLangAccess JLA = SharedSecrets.getJavaLangAccess();
+ 
+     private static class Decoder extends CharsetDecoder {
+ 
+@@ -83,7 +81,7 @@ public class US_ASCII
+             int dl = doff + dst.limit();
+ 
+             // ASCII only loop
+-            int n = JLA.uncheckedDecodeASCII(sa, sp, da, dp, Math.min(sl - sp, dl - dp));
++            int n = org.plantumlwasm.runtime.AsciiBulk.decodeAscii(sa, sp, da, dp, Math.min(sl - sp, dl - dp));
+             sp += n;
+             dp += n;
+             src.position(sp - soff);
+@@ -159,7 +157,7 @@ public class US_ASCII
+             assert (dp <= dl);
+             dp = (dp <= dl ? dp : dl);
+ 
+-            int n = JLA.uncheckedEncodeASCII(sa, sp, da, dp, Math.min(sl - sp, dl - dp));
++            int n = org.plantumlwasm.runtime.AsciiBulk.encodeAscii(sa, sp, da, dp, Math.min(sl - sp, dl - dp));
+             sp += n;
+             dp += n;
+ 
+diff --git a/org/plantumlwasm/port/nio/cs/UTF_32.java b/org/plantumlwasm/port/nio/cs/UTF_32.java
+--- a/org/plantumlwasm/port/nio/cs/UTF_32.java
++++ b/org/plantumlwasm/port/nio/cs/UTF_32.java
+@@ -1,3 +1,4 @@
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/java.base/share/classes/sun/nio/cs/UTF_32.java sha256:290d991647215571
+ /*
+  * Copyright (c) 2005, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -23,7 +24,7 @@
+  * questions.
+  */
+ 
+-package sun.nio.cs;
++package org.plantumlwasm.port.nio.cs;
+ 
+ import java.nio.charset.CharsetDecoder;
+ import java.nio.charset.CharsetEncoder;
+diff --git a/org/plantumlwasm/port/nio/cs/UTF_32BE_BOM.java b/org/plantumlwasm/port/nio/cs/UTF_32BE_BOM.java
+--- a/org/plantumlwasm/port/nio/cs/UTF_32BE_BOM.java
++++ b/org/plantumlwasm/port/nio/cs/UTF_32BE_BOM.java
+@@ -1,3 +1,4 @@
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/java.base/share/classes/sun/nio/cs/UTF_32BE_BOM.java sha256:6d662ed3014502d6
+ /*
+  * Copyright (c) 2005, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -23,7 +24,7 @@
+  * questions.
+  */
+ 
+-package sun.nio.cs;
++package org.plantumlwasm.port.nio.cs;
+ 
+ import java.nio.charset.CharsetDecoder;
+ import java.nio.charset.CharsetEncoder;
+diff --git a/org/plantumlwasm/port/nio/cs/UTF_32LE_BOM.java b/org/plantumlwasm/port/nio/cs/UTF_32LE_BOM.java
+--- a/org/plantumlwasm/port/nio/cs/UTF_32LE_BOM.java
++++ b/org/plantumlwasm/port/nio/cs/UTF_32LE_BOM.java
+@@ -1,3 +1,4 @@
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/java.base/share/classes/sun/nio/cs/UTF_32LE_BOM.java sha256:d267af2d83901b9f
+ /*
+  * Copyright (c) 2005, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -23,7 +24,7 @@
+  * questions.
+  */
+ 
+-package sun.nio.cs;
++package org.plantumlwasm.port.nio.cs;
+ 
+ import java.nio.charset.CharsetDecoder;
+ import java.nio.charset.CharsetEncoder;
+diff --git a/org/plantumlwasm/port/nio/cs/UTF_32Coder.java b/org/plantumlwasm/port/nio/cs/UTF_32Coder.java
+--- a/org/plantumlwasm/port/nio/cs/UTF_32Coder.java
++++ b/org/plantumlwasm/port/nio/cs/UTF_32Coder.java
+@@ -1,3 +1,4 @@
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/java.base/share/classes/sun/nio/cs/UTF_32Coder.java sha256:c40612450c07d06d
+ /*
+  * Copyright (c) 2005, 2010, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -23,7 +24,7 @@
+  * questions.
+  */
+ 
+-package sun.nio.cs;
++package org.plantumlwasm.port.nio.cs;
+ 
+ import java.nio.ByteBuffer;
+ import java.nio.CharBuffer;
+diff --git a/org/plantumlwasm/port/nio/cs/UTF_16LE_BOM.java b/org/plantumlwasm/port/nio/cs/UTF_16LE_BOM.java
+--- a/org/plantumlwasm/port/nio/cs/UTF_16LE_BOM.java
++++ b/org/plantumlwasm/port/nio/cs/UTF_16LE_BOM.java
+@@ -1,3 +1,4 @@
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/java.base/share/classes/sun/nio/cs/UTF_16LE_BOM.java sha256:7bb6d4c6d694cf4d
+ /*
+  * Copyright (c) 2005, 2006, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -23,13 +24,13 @@
+  * questions.
+  */
+ 
+-package sun.nio.cs;
++package org.plantumlwasm.port.nio.cs;
+ 
+ import java.nio.charset.Charset;
+ import java.nio.charset.CharsetDecoder;
+ import java.nio.charset.CharsetEncoder;
+ 
+-class UTF_16LE_BOM extends Unicode
++public class UTF_16LE_BOM extends Unicode
+ {
+ 
+     public UTF_16LE_BOM() {
+diff --git a/org/plantumlwasm/port/nio/cs/Unicode.java b/org/plantumlwasm/port/nio/cs/Unicode.java
+--- a/org/plantumlwasm/port/nio/cs/Unicode.java
++++ b/org/plantumlwasm/port/nio/cs/Unicode.java
+@@ -1,3 +1,4 @@
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/java.base/share/classes/sun/nio/cs/Unicode.java sha256:101d2453e9e665b1
+ /*
+  * Copyright (c) 2005, 2023, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -23,7 +24,7 @@
+  * questions.
+  */
+ 
+-package sun.nio.cs;
++package org.plantumlwasm.port.nio.cs;
+ 
+ import java.nio.charset.Charset;
+ 
+@@ -35,64 +36,15 @@ abstract class Unicode extends Charset
+     }
+ 
+     public boolean contains(Charset cs) {
++        // PORT plantuml-wasm: narrowed to the ported closure; the upstream
++        // list also names UTF_8/ISO_8859_1x/MS1252/CESU_8/UTF_16* classes
++        // that are not part of this decode-only port. Never called by the
++        // decode paths.
+         return ((cs instanceof US_ASCII)
+-                || (cs instanceof ISO_8859_1)
+-                || (cs instanceof ISO_8859_15)
+-                || (cs instanceof ISO_8859_16)
+-                || (cs instanceof MS1252)
+-                || (cs instanceof UTF_8)
+-                || (cs instanceof UTF_16)
+-                || (cs instanceof UTF_16BE)
+-                || (cs instanceof UTF_16LE)
+                 || (cs instanceof UTF_16LE_BOM)
+-                || (cs instanceof CESU_8)
+                 || (cs instanceof UTF_32)
+-                || (cs instanceof UTF_32BE)
+                 || (cs instanceof UTF_32BE_BOM)
+-                || (cs instanceof UTF_32LE)
+                 || (cs instanceof UTF_32LE_BOM)
+-                || (cs.name().equals("GBK"))
+-                || (cs.name().equals("GB18030"))
+-                || (cs.name().equals("ISO-8859-2"))
+-                || (cs.name().equals("ISO-8859-3"))
+-                || (cs.name().equals("ISO-8859-4"))
+-                || (cs.name().equals("ISO-8859-5"))
+-                || (cs.name().equals("ISO-8859-6"))
+-                || (cs.name().equals("ISO-8859-7"))
+-                || (cs.name().equals("ISO-8859-8"))
+-                || (cs.name().equals("ISO-8859-9"))
+-                || (cs.name().equals("ISO-8859-13"))
+-                || (cs.name().equals("JIS_X0201"))
+-                || (cs.name().equals("x-JIS0208"))
+-                || (cs.name().equals("JIS_X0212-1990"))
+-                || (cs.name().equals("GB2312"))
+-                || (cs.name().equals("EUC-KR"))
+-                || (cs.name().equals("x-EUC-TW"))
+-                || (cs.name().equals("EUC-JP"))
+-                || (cs.name().equals("x-euc-jp-linux"))
+-                || (cs.name().equals("KOI8-R"))
+-                || (cs.name().equals("TIS-620"))
+-                || (cs.name().equals("x-ISCII91"))
+-                || (cs.name().equals("windows-1251"))
+-                || (cs.name().equals("windows-1253"))
+-                || (cs.name().equals("windows-1254"))
+-                || (cs.name().equals("windows-1255"))
+-                || (cs.name().equals("windows-1256"))
+-                || (cs.name().equals("windows-1257"))
+-                || (cs.name().equals("windows-1258"))
+-                || (cs.name().equals("windows-932"))
+-                || (cs.name().equals("x-mswin-936"))
+-                || (cs.name().equals("x-windows-949"))
+-                || (cs.name().equals("x-windows-950"))
+-                || (cs.name().equals("windows-31j"))
+-                || (cs.name().equals("Big5"))
+-                || (cs.name().equals("Big5-HKSCS"))
+-                || (cs.name().equals("x-MS950-HKSCS"))
+-                || (cs.name().equals("ISO-2022-JP"))
+-                || (cs.name().equals("ISO-2022-KR"))
+-                || (cs.name().equals("x-ISO-2022-CN-CNS"))
+-                || (cs.name().equals("x-ISO-2022-CN-GB"))
+-                || (cs.name().equals("x-Johab"))
+-                || (cs.name().equals("Shift_JIS")));
++                || (cs instanceof Unicode));
+     }
+ }
+diff --git a/org/plantumlwasm/port/nio/cs/UnicodeDecoder.java b/org/plantumlwasm/port/nio/cs/UnicodeDecoder.java
+--- a/org/plantumlwasm/port/nio/cs/UnicodeDecoder.java
++++ b/org/plantumlwasm/port/nio/cs/UnicodeDecoder.java
+@@ -1,3 +1,4 @@
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/java.base/share/classes/sun/nio/cs/UnicodeDecoder.java sha256:ec91349f6de068de
+ /*
+  * Copyright (c) 2000, 2019, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -23,7 +24,7 @@
+  * questions.
+  */
+ 
+-package sun.nio.cs;
++package org.plantumlwasm.port.nio.cs;
+ 
+ import java.nio.ByteBuffer;
+ import java.nio.CharBuffer;
+diff --git a/org/plantumlwasm/port/nio/cs/UnicodeEncoder.java b/org/plantumlwasm/port/nio/cs/UnicodeEncoder.java
+--- a/org/plantumlwasm/port/nio/cs/UnicodeEncoder.java
++++ b/org/plantumlwasm/port/nio/cs/UnicodeEncoder.java
+@@ -1,3 +1,4 @@
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/java.base/share/classes/sun/nio/cs/UnicodeEncoder.java sha256:e4ee228de2a853f0
+ /*
+  * Copyright (c) 2000, 2010, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -23,7 +24,7 @@
+  * questions.
+  */
+ 
+-package sun.nio.cs;
++package org.plantumlwasm.port.nio.cs;
+ 
+ import java.nio.*;
+ import java.nio.charset.*;
+diff --git a/org/plantumlwasm/port/nio/cs/ext/ISO2022.java b/org/plantumlwasm/port/nio/cs/ext/ISO2022.java
+--- a/org/plantumlwasm/port/nio/cs/ext/ISO2022.java
++++ b/org/plantumlwasm/port/nio/cs/ext/ISO2022.java
+@@ -1,3 +1,4 @@
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/jdk.charsets/share/classes/sun/nio/cs/ext/ISO2022.java sha256:819083b2f28a0816
+ /*
+  * Copyright (c) 2002, 2024, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -23,7 +24,7 @@
+  * questions.
+  */
+ 
+-package sun.nio.cs.ext;
++package org.plantumlwasm.port.nio.cs.ext;
+ 
+ import java.nio.ByteBuffer;
+ import java.nio.CharBuffer;
+@@ -31,7 +32,7 @@ import java.nio.charset.Charset;
+ import java.nio.charset.CharsetDecoder;
+ import java.nio.charset.CharsetEncoder;
+ import java.nio.charset.CoderResult;
+-import sun.nio.cs.Surrogate;
++import org.plantumlwasm.port.nio.cs.Surrogate;
+ 
+ abstract class ISO2022
+     extends Charset
+diff --git a/org/plantumlwasm/port/nio/cs/ext/ISO2022_JP.java b/org/plantumlwasm/port/nio/cs/ext/ISO2022_JP.java
+--- a/org/plantumlwasm/port/nio/cs/ext/ISO2022_JP.java
++++ b/org/plantumlwasm/port/nio/cs/ext/ISO2022_JP.java
+@@ -1,3 +1,4 @@
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/jdk.charsets/share/classes/sun/nio/cs/ext/ISO2022_JP.java sha256:40ac29fdf68c0f75
+ /*
+  * Copyright (c) 2002, 2021, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -23,7 +24,7 @@
+  * questions.
+  */
+ 
+-package sun.nio.cs.ext;
++package org.plantumlwasm.port.nio.cs.ext;
+ 
+ import java.nio.ByteBuffer;
+ import java.nio.CharBuffer;
+@@ -32,13 +33,13 @@ import java.nio.charset.CharsetDecoder;
+ import java.nio.charset.CharsetEncoder;
+ import java.nio.charset.CoderResult;
+ import java.nio.charset.CodingErrorAction;
+-import sun.nio.cs.DelegatableDecoder;
+-import sun.nio.cs.DoubleByte;
+-import sun.nio.cs.HistoricallyNamedCharset;
+-import sun.nio.cs.Surrogate;
+-import sun.nio.cs.US_ASCII;
+-import sun.nio.cs.*;
+-import static sun.nio.cs.CharsetMapping.*;
++import org.plantumlwasm.port.nio.cs.DelegatableDecoder;
++import org.plantumlwasm.port.nio.cs.DoubleByte;
++import org.plantumlwasm.port.nio.cs.HistoricallyNamedCharset;
++import org.plantumlwasm.port.nio.cs.Surrogate;
++import org.plantumlwasm.port.nio.cs.US_ASCII;
++import org.plantumlwasm.port.nio.cs.*;
++import static org.plantumlwasm.port.nio.cs.CharsetMapping.*;
+ 
+ /*
+  * Implementation notes:
+diff --git a/org/plantumlwasm/port/nio/cs/ext/ISO2022_JP_2.java b/org/plantumlwasm/port/nio/cs/ext/ISO2022_JP_2.java
+--- a/org/plantumlwasm/port/nio/cs/ext/ISO2022_JP_2.java
++++ b/org/plantumlwasm/port/nio/cs/ext/ISO2022_JP_2.java
+@@ -1,3 +1,4 @@
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/jdk.charsets/share/classes/sun/nio/cs/ext/ISO2022_JP_2.java sha256:60d5979c0147db80
+ /*
+  * Copyright (c) 2005, 2013, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -23,13 +24,13 @@
+  * questions.
+  */
+ 
+-package sun.nio.cs.ext;
++package org.plantumlwasm.port.nio.cs.ext;
+ 
+ import java.nio.charset.Charset;
+ import java.nio.charset.CharsetDecoder;
+ import java.nio.charset.CharsetEncoder;
+-import sun.nio.cs.DoubleByte;
+-import sun.nio.cs.*;
++import org.plantumlwasm.port.nio.cs.DoubleByte;
++import org.plantumlwasm.port.nio.cs.*;
+ 
+ public class ISO2022_JP_2 extends ISO2022_JP
+ {
+diff --git a/org/plantumlwasm/port/nio/cs/ext/ISO2022_KR.java b/org/plantumlwasm/port/nio/cs/ext/ISO2022_KR.java
+--- a/org/plantumlwasm/port/nio/cs/ext/ISO2022_KR.java
++++ b/org/plantumlwasm/port/nio/cs/ext/ISO2022_KR.java
+@@ -1,3 +1,4 @@
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/jdk.charsets/share/classes/sun/nio/cs/ext/ISO2022_KR.java sha256:2660305bbc742dcc
+ /*
+  * Copyright (c) 2002, 2021, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -26,7 +27,7 @@
+ /*
+  */
+ 
+-package sun.nio.cs.ext;
++package org.plantumlwasm.port.nio.cs.ext;
+ 
+ import java.nio.charset.Charset;
+ import java.nio.ByteBuffer;
+@@ -34,8 +35,8 @@ import java.nio.CharBuffer;
+ import java.nio.charset.CharsetDecoder;
+ import java.nio.charset.CharsetEncoder;
+ import java.nio.charset.CoderResult;
+-import sun.nio.cs.HistoricallyNamedCharset;
+-import sun.nio.cs.*;
++import org.plantumlwasm.port.nio.cs.HistoricallyNamedCharset;
++import org.plantumlwasm.port.nio.cs.*;
+ 
+ public class ISO2022_KR extends ISO2022
+ implements HistoricallyNamedCharset
+diff --git a/org/plantumlwasm/port/nio/cs/ext/ISO2022_CN.java b/org/plantumlwasm/port/nio/cs/ext/ISO2022_CN.java
+--- a/org/plantumlwasm/port/nio/cs/ext/ISO2022_CN.java
++++ b/org/plantumlwasm/port/nio/cs/ext/ISO2022_CN.java
+@@ -1,3 +1,4 @@
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/jdk.charsets/share/classes/sun/nio/cs/ext/ISO2022_CN.java sha256:e16c8321eb140df2
+ /*
+  * Copyright (c) 2003, 2021, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -26,7 +27,7 @@
+ /*
+  */
+ 
+-package sun.nio.cs.ext;
++package org.plantumlwasm.port.nio.cs.ext;
+ 
+ import java.nio.ByteBuffer;
+ import java.nio.CharBuffer;
+@@ -34,10 +35,10 @@ import java.nio.charset.Charset;
+ import java.nio.charset.CharsetDecoder;
+ import java.nio.charset.CharsetEncoder;
+ import java.nio.charset.CoderResult;
+-import sun.nio.cs.DoubleByte;
+-import sun.nio.cs.HistoricallyNamedCharset;
+-import sun.nio.cs.US_ASCII;
+-import sun.nio.cs.*;
++import org.plantumlwasm.port.nio.cs.DoubleByte;
++import org.plantumlwasm.port.nio.cs.HistoricallyNamedCharset;
++import org.plantumlwasm.port.nio.cs.US_ASCII;
++import org.plantumlwasm.port.nio.cs.*;
+ 
+ public class ISO2022_CN
+     extends Charset
+diff --git a/org/plantumlwasm/port/nio/cs/ext/ISO2022_CN_CNS.java b/org/plantumlwasm/port/nio/cs/ext/ISO2022_CN_CNS.java
+--- a/org/plantumlwasm/port/nio/cs/ext/ISO2022_CN_CNS.java
++++ b/org/plantumlwasm/port/nio/cs/ext/ISO2022_CN_CNS.java
+@@ -1,3 +1,4 @@
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/jdk.charsets/share/classes/sun/nio/cs/ext/ISO2022_CN_CNS.java sha256:b8ce0a1759334940
+ /*
+  * Copyright (c) 2002, 2021, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -26,13 +27,13 @@
+ /*
+  */
+ 
+-package sun.nio.cs.ext;
++package org.plantumlwasm.port.nio.cs.ext;
+ 
+ import java.nio.charset.Charset;
+ import java.nio.charset.CharsetDecoder;
+ import java.nio.charset.CharsetEncoder;
+-import sun.nio.cs.HistoricallyNamedCharset;
+-import sun.nio.cs.*;
++import org.plantumlwasm.port.nio.cs.HistoricallyNamedCharset;
++import org.plantumlwasm.port.nio.cs.*;
+ 
+ public class ISO2022_CN_CNS extends ISO2022 implements HistoricallyNamedCharset
+ {
+diff --git a/org/plantumlwasm/port/nio/cs/ext/ISO2022_CN_GB.java b/org/plantumlwasm/port/nio/cs/ext/ISO2022_CN_GB.java
+--- a/org/plantumlwasm/port/nio/cs/ext/ISO2022_CN_GB.java
++++ b/org/plantumlwasm/port/nio/cs/ext/ISO2022_CN_GB.java
+@@ -1,3 +1,4 @@
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/jdk.charsets/share/classes/sun/nio/cs/ext/ISO2022_CN_GB.java sha256:743f02a74c9b339c
+ /*
+  * Copyright (c) 2002, 2021, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -26,13 +27,13 @@
+ /*
+  */
+ 
+-package sun.nio.cs.ext;
++package org.plantumlwasm.port.nio.cs.ext;
+ 
+ import java.nio.charset.Charset;
+ import java.nio.charset.CharsetDecoder;
+ import java.nio.charset.CharsetEncoder;
+-import sun.nio.cs.*;
+-import sun.nio.cs.HistoricallyNamedCharset;
++import org.plantumlwasm.port.nio.cs.*;
++import org.plantumlwasm.port.nio.cs.HistoricallyNamedCharset;
+ 
+ public class ISO2022_CN_GB extends ISO2022 implements HistoricallyNamedCharset
+ {
+diff --git a/org/plantumlwasm/port/nio/cs/ext/MS50220.java b/org/plantumlwasm/port/nio/cs/ext/MS50220.java
+--- a/org/plantumlwasm/port/nio/cs/ext/MS50220.java
++++ b/org/plantumlwasm/port/nio/cs/ext/MS50220.java
+@@ -1,3 +1,4 @@
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/jdk.charsets/share/classes/sun/nio/cs/ext/MS50220.java sha256:05baa6b753f06136
+ /*
+  * Copyright (c) 2005, 2021, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -23,13 +24,13 @@
+  * questions.
+  */
+ 
+-package sun.nio.cs.ext;
++package org.plantumlwasm.port.nio.cs.ext;
+ 
+ import java.nio.charset.Charset;
+ import java.nio.charset.CharsetDecoder;
+ import java.nio.charset.CharsetEncoder;
+-import sun.nio.cs.DoubleByte;
+-import sun.nio.cs.*;
++import org.plantumlwasm.port.nio.cs.DoubleByte;
++import org.plantumlwasm.port.nio.cs.*;
+ 
+ public class MS50220 extends ISO2022_JP
+ {
+diff --git a/org/plantumlwasm/port/nio/cs/ext/MS50221.java b/org/plantumlwasm/port/nio/cs/ext/MS50221.java
+--- a/org/plantumlwasm/port/nio/cs/ext/MS50221.java
++++ b/org/plantumlwasm/port/nio/cs/ext/MS50221.java
+@@ -1,3 +1,4 @@
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/jdk.charsets/share/classes/sun/nio/cs/ext/MS50221.java sha256:f810b9d3d36252cc
+ /*
+  * Copyright (c) 2005, 2012, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -23,10 +24,10 @@
+  * questions.
+  */
+ 
+-package sun.nio.cs.ext;
++package org.plantumlwasm.port.nio.cs.ext;
+ 
+ import java.nio.charset.Charset;
+-import sun.nio.cs.*;
++import org.plantumlwasm.port.nio.cs.*;
+ 
+ public class MS50221 extends MS50220
+ {
+diff --git a/org/plantumlwasm/port/nio/cs/ext/MSISO2022JP.java b/org/plantumlwasm/port/nio/cs/ext/MSISO2022JP.java
+--- a/org/plantumlwasm/port/nio/cs/ext/MSISO2022JP.java
++++ b/org/plantumlwasm/port/nio/cs/ext/MSISO2022JP.java
+@@ -1,3 +1,4 @@
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/jdk.charsets/share/classes/sun/nio/cs/ext/MSISO2022JP.java sha256:894432fc41796495
+ /*
+  * Copyright (c) 2005, 2021, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -23,12 +24,12 @@
+  * questions.
+  */
+ 
+-package sun.nio.cs.ext;
++package org.plantumlwasm.port.nio.cs.ext;
+ 
+ import java.nio.charset.Charset;
+ import java.nio.charset.CharsetDecoder;
+ import java.nio.charset.CharsetEncoder;
+-import sun.nio.cs.DoubleByte;
++import org.plantumlwasm.port.nio.cs.DoubleByte;
+ 
+ public class MSISO2022JP extends ISO2022_JP
+ {
+diff --git a/org/plantumlwasm/port/nio/cs/ext/JISAutoDetect.java b/org/plantumlwasm/port/nio/cs/ext/JISAutoDetect.java
+--- a/org/plantumlwasm/port/nio/cs/ext/JISAutoDetect.java
++++ b/org/plantumlwasm/port/nio/cs/ext/JISAutoDetect.java
+@@ -1,3 +1,4 @@
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/jdk.charsets/share/classes/sun/nio/cs/ext/JISAutoDetect.java sha256:6503aaff73893b23
+ /*
+  * Copyright (c) 2003, 2023, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -23,7 +24,7 @@
+  * questions.
+  */
+ 
+-package sun.nio.cs.ext;
++package org.plantumlwasm.port.nio.cs.ext;
+ 
+ import java.nio.ByteBuffer;
+ import java.nio.CharBuffer;
+@@ -33,12 +34,11 @@ import java.nio.charset.CharsetEncoder;
+ import java.nio.charset.CoderResult;
+ import java.nio.charset.CharacterCodingException;
+ import java.nio.charset.MalformedInputException;
+-import sun.nio.cs.DelegatableDecoder;
+-import sun.nio.cs.HistoricallyNamedCharset;
+-import sun.nio.cs.*;
++import org.plantumlwasm.port.nio.cs.DelegatableDecoder;
++import org.plantumlwasm.port.nio.cs.HistoricallyNamedCharset;
++import org.plantumlwasm.port.nio.cs.*;
+ import static java.lang.Character.UnicodeBlock;
+ 
+-import jdk.internal.util.OperatingSystem;
+ 
+ public class JISAutoDetect
+     extends Charset
+@@ -141,7 +141,7 @@ public class JISAutoDetect
+                 CharBuffer sandbox = CharBuffer.allocate(cbufsiz);
+ 
+                 // First try ISO-2022-JP, since there is no ambiguity
+-                Charset cs2022 = Charset.forName("ISO-2022-JP");
++                Charset cs2022 = new ISO2022_JP();
+                 DelegatableDecoder dd2022
+                     = (DelegatableDecoder) cs2022.newDecoder();
+                 ByteBuffer src2022 = src.asReadOnlyBuffer();
+@@ -150,8 +150,8 @@ public class JISAutoDetect
+                     return decodeLoop(dd2022, src, dst);
+ 
+                 // We must choose between EUC and SJIS
+-                Charset csEUCJ = Charset.forName(EUCJPName);
+-                Charset csSJIS = Charset.forName(SJISName);
++                Charset csEUCJ = new EUC_JP();
++                Charset csSJIS = new SJIS();
+ 
+                 DelegatableDecoder ddEUCJ
+                     = (DelegatableDecoder) csEUCJ.newDecoder();
+@@ -223,7 +223,7 @@ public class JISAutoDetect
+          * Returned Shift_JIS Charset name is OS dependent
+          */
+         private static String getSJISName() {
+-            if (OperatingSystem.isWindows())
++            if (org.plantumlwasm.runtime.AsciiBulk.WINDOWS)
+                 return("windows-31J");
+             else
+                 return("Shift_JIS");
+--- a/org/plantumlwasm/shim/icu/text/BidiBase.java
++++ b/org/plantumlwasm/shim/icu/text/BidiBase.java
+@@ -1,3 +1,5 @@
++// PROVENANCE: OpenJDK port. Category: PORT.
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/java.base/share/classes/jdk/internal/icu/text/BidiBase.java [nodiff: package rename, ACI path + TextAttributeConstants dropped, UCharacter delegations inlined to UBiDiProps]
+ /*
+  * Copyright (c) 2009, 2024, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -46,16 +48,12 @@
+  * fallbacks for unsupported combinations.
+  */
+ 
+-package jdk.internal.icu.text;
++package org.plantumlwasm.shim.icu.text;
+ 
+ import java.lang.reflect.Array;
+-import java.text.AttributedCharacterIterator;
+-import java.text.Bidi;
++import org.plantumlwasm.shim.java_text.Bidi;
+ import java.util.Arrays;
+-import jdk.internal.access.JavaAWTFontAccess;
+-import jdk.internal.access.SharedSecrets;
+-import jdk.internal.icu.lang.UCharacter;
+-import jdk.internal.icu.impl.UBiDiProps;
++import org.plantumlwasm.shim.icu.impl.UBiDiProps;
+ 
+ /**
+  *
+@@ -1938,12 +1936,12 @@
+                bracket or it is a case of N0d */
+             /* Now see if it is an opening bracket */
+             if (c != 0) {
+-                match = (char)UCharacter.getBidiPairedBracket(c); /* get the matching char */
++                match = (char)UBiDiProps.INSTANCE.getPairedBracket(c); /* get the matching char */ // UCharacter.getBidiPairedBracket delegation inlined
+             } else {
+                 match = 0;
+             }
+             if (match != c &&               /* has a matching char */
+-                UCharacter.getIntPropertyValue(c, BIDI_PAIRED_BRACKET_TYPE) ==
++                UBiDiProps.INSTANCE.getPairedBracketType(c) == // UCharacter.getIntPropertyValue(BPT) delegation inlined
+                     /* opening bracket */         BidiPairedBracketType.OPEN) {
+                 /* special case: process synonyms
+                    create an opening entry for each synonym */
+@@ -3211,156 +3209,11 @@
+     }
+ 
+     void setParaRunsOnly(char[] parmText, byte parmParaLevel) {
+-        int[] visualMap;
+-        String visualText;
+-        int saveLength, saveTrailingWSStart;
+-        byte[] saveLevels;
+-        byte saveDirection;
+-        int i, j, visualStart, logicalStart,
+-            oldRunCount, runLength, addedRuns, insertRemove,
+-            start, limit, step, indexOddBit, logicalPos,
+-            index, index1;
+-        int saveOptions;
+-
+-        reorderingMode = REORDER_DEFAULT;
+-        int parmLength = parmText.length;
+-        if (parmLength == 0) {
+-            setPara(parmText, parmParaLevel, null);
+-            reorderingMode = REORDER_RUNS_ONLY;
+-            return;
+-        }
+-        /* obtain memory for mapping table and visual text */
+-        saveOptions = reorderingOptions;
+-        if ((saveOptions & OPTION_INSERT_MARKS) > 0) {
+-            reorderingOptions &= ~OPTION_INSERT_MARKS;
+-            reorderingOptions |= OPTION_REMOVE_CONTROLS;
+-        }
+-        parmParaLevel &= 1;             /* accept only 0 or 1 */
+-        setPara(parmText, parmParaLevel, null);
+-        /* we cannot access directly levels since it is not yet set if
+-         * direction is not MIXED
+-         */
+-        saveLevels = new byte[this.length];
+-        System.arraycopy(getLevels(), 0, saveLevels, 0, this.length);
+-        saveTrailingWSStart = trailingWSStart;
+-
+-        /* FOOD FOR THOUGHT: instead of writing the visual text, we could use
+-         * the visual map and the dirProps array to drive the second call
+-         * to setPara (but must make provision for possible removal of
+-         * Bidi controls.  Alternatively, only use the dirProps array via
+-         * customized classifier callback.
+-         */
+-        visualText = writeReordered(DO_MIRRORING);
+-        visualMap = getVisualMap();
+-        this.reorderingOptions = saveOptions;
+-        saveLength = this.length;
+-        saveDirection=this.direction;
+-
+-        this.reorderingMode = REORDER_INVERSE_LIKE_DIRECT;
+-        parmParaLevel ^= 1;
+-        setPara(visualText, parmParaLevel, null);
+-        BidiLine.getRuns(this);
+-        /* check if some runs must be split, count how many splits */
+-        addedRuns = 0;
+-        oldRunCount = this.runCount;
+-        visualStart = 0;
+-        for (i = 0; i < oldRunCount; i++, visualStart += runLength) {
+-            runLength = runs[i].limit - visualStart;
+-            if (runLength < 2) {
+-                continue;
+-            }
+-            logicalStart = runs[i].start;
+-            for (j = logicalStart+1; j < logicalStart+runLength; j++) {
+-                index = visualMap[j];
+-                index1 = visualMap[j-1];
+-                if ((Bidi_Abs(index-index1)!=1) || (saveLevels[index]!=saveLevels[index1])) {
+-                    addedRuns++;
+-                }
+-            }
+-        }
+-        if (addedRuns > 0) {
+-            getRunsMemory(oldRunCount + addedRuns);
+-            if (runCount == 1) {
+-                /* because we switch from UBiDi.simpleRuns to UBiDi.runs */
+-                runsMemory[0] = runs[0];
+-            } else {
+-                System.arraycopy(runs, 0, runsMemory, 0, runCount);
+-            }
+-            runs = runsMemory;
+-            runCount += addedRuns;
+-            for (i = oldRunCount; i < runCount; i++) {
+-                if (runs[i] == null) {
+-                    runs[i] = new BidiRun(0, 0, (byte)0);
+-                }
+-            }
+-        }
+-        /* split runs which are not consecutive in source text */
+-        int newI;
+-        for (i = oldRunCount-1; i >= 0; i--) {
+-            newI = i + addedRuns;
+-            runLength = i==0 ? runs[0].limit :
+-                               runs[i].limit - runs[i-1].limit;
+-            logicalStart = runs[i].start;
+-            indexOddBit = runs[i].level & 1;
+-            if (runLength < 2) {
+-                if (addedRuns > 0) {
+-                    runs[newI].copyFrom(runs[i]);
+-                }
+-                logicalPos = visualMap[logicalStart];
+-                runs[newI].start = logicalPos;
+-                runs[newI].level = (byte)(saveLevels[logicalPos] ^ indexOddBit);
+-                continue;
+-            }
+-            if (indexOddBit > 0) {
+-                start = logicalStart;
+-                limit = logicalStart + runLength - 1;
+-                step = 1;
+-            } else {
+-                start = logicalStart + runLength - 1;
+-                limit = logicalStart;
+-                step = -1;
+-            }
+-            for (j = start; j != limit; j += step) {
+-                index = visualMap[j];
+-                index1 = visualMap[j+step];
+-                if ((Bidi_Abs(index-index1)!=1) || (saveLevels[index]!=saveLevels[index1])) {
+-                    logicalPos = Bidi_Min(visualMap[start], index);
+-                    runs[newI].start = logicalPos;
+-                    runs[newI].level = (byte)(saveLevels[logicalPos] ^ indexOddBit);
+-                    runs[newI].limit = runs[i].limit;
+-                    runs[i].limit -= Bidi_Abs(j - start) + 1;
+-                    insertRemove = runs[i].insertRemove & (LRM_AFTER|RLM_AFTER);
+-                    runs[newI].insertRemove = insertRemove;
+-                    runs[i].insertRemove &= ~insertRemove;
+-                    start = j + step;
+-                    addedRuns--;
+-                    newI--;
+-                }
+-            }
+-            if (addedRuns > 0) {
+-                runs[newI].copyFrom(runs[i]);
+-            }
+-            logicalPos = Bidi_Min(visualMap[start], visualMap[limit]);
+-            runs[newI].start = logicalPos;
+-            runs[newI].level = (byte)(saveLevels[logicalPos] ^ indexOddBit);
+-        }
+-
+-    cleanup1:
+-        /* restore initial paraLevel */
+-        this.paraLevel ^= 1;
+-    cleanup2:
+-        /* restore real text */
+-        this.text = parmText;
+-        this.length = saveLength;
+-        this.originalLength = parmLength;
+-        this.direction=saveDirection;
+-        this.levels = saveLevels;
+-        this.trailingWSStart = saveTrailingWSStart;
+-        if (runCount > 1) {
+-            this.direction = MIXED;
+-        }
+-    cleanup3:
+-        this.reorderingMode = REORDER_RUNS_ONLY;
++        /* SHADOW DELTA: REORDER_RUNS_ONLY is never selected on our path
++         * (setReorderingMode is not called); the full body needs
++         * BidiWriter.writeReordered, which is not ported. Fail loudly. */
++        throw new UnsupportedOperationException(
++            "BidiBase REORDER_RUNS_ONLY not ported (BidiWriter)");
+     }
+ 
+     /**
+@@ -3784,92 +3637,10 @@
+         setParaSuccess();
+     }
+ 
+-    /**
+-     * Perform the Unicode Bidi algorithm on a given paragraph, as defined in the
+-     * <a href="https://www.unicode.org/reports/tr9/">Unicode Standard Annex #9:
+-     * Unicode Bidirectional Algorithm</a>, version 13,
+-     * also described in The Unicode Standard, Version 4.0 .<p>
+-     *
+-     * This method takes a paragraph of text and computes the
+-     * left-right-directionality of each character. The text should not
+-     * contain any Unicode block separators.<p>
+-     *
+-     * The RUN_DIRECTION attribute in the text, if present, determines the base
+-     * direction (left-to-right or right-to-left). If not present, the base
+-     * direction is computed using the Unicode Bidirectional Algorithm,
+-     * defaulting to left-to-right if there are no strong directional characters
+-     * in the text. This attribute, if present, must be applied to all the text
+-     * in the paragraph.<p>
+-     *
+-     * The BIDI_EMBEDDING attribute in the text, if present, represents
+-     * embedding level information. Negative values from -1 to -62 indicate
+-     * overrides at the absolute value of the level. Positive values from 1 to
+-     * 62 indicate embeddings. Where values are zero or not defined, the base
+-     * embedding level as determined by the base direction is assumed.<p>
+-     *
+-     * The NUMERIC_SHAPING attribute in the text, if present, converts European
+-     * digits to other decimal digits before running the bidi algorithm. This
+-     * attribute, if present, must be applied to all the text in the paragraph.
+-     *
+-     * If the entire text is all of the same directionality, then
+-     * the method may not perform all the steps described by the algorithm,
+-     * i.e., some levels may not be the same as if all steps were performed.
+-     * This is not relevant for unidirectional text.<br>
+-     * For example, in pure LTR text with numbers the numbers would get
+-     * a resolved level of 2 higher than the surrounding text according to
+-     * the algorithm. This implementation may set all resolved levels to
+-     * the same value in such a case.<p>
+-     *
+-     * @param paragraph a paragraph of text with optional character and
+-     *        paragraph attribute information
+-     * @stable ICU 3.8
+-     */
+-    public void setPara(AttributedCharacterIterator paragraph)
+-    {
+-        byte paraLvl;
+-        char ch = paragraph.first();
+-        Boolean runDirection =
+-          (Boolean) paragraph.getAttribute(TextAttributeConstants.RUN_DIRECTION);
+-        Object shaper = paragraph.getAttribute(TextAttributeConstants.NUMERIC_SHAPING);
+-
+-        if (runDirection == null) {
+-            paraLvl = LEVEL_DEFAULT_LTR;
+-        } else {
+-            paraLvl = (runDirection.equals(TextAttributeConstants.RUN_DIRECTION_LTR)) ?
+-                        LTR : RTL;
+-        }
+-
+-        byte[] lvls = null;
+-        int len = paragraph.getEndIndex() - paragraph.getBeginIndex();
+-        byte[] embeddingLevels = new byte[len];
+-        char[] txt = new char[len];
+-        int i = 0;
+-        while (ch != AttributedCharacterIterator.DONE) {
+-            txt[i] = ch;
+-            Integer embedding =
+-                (Integer) paragraph.getAttribute(TextAttributeConstants.BIDI_EMBEDDING);
+-            if (embedding != null) {
+-                byte level = embedding.byteValue();
+-                if (level == 0) {
+-                    /* no-op */
+-                } else if (level < 0) {
+-                    lvls = embeddingLevels;
+-                    embeddingLevels[i] = (byte)((0 - level) | LEVEL_OVERRIDE);
+-                } else {
+-                    lvls = embeddingLevels;
+-                    embeddingLevels[i] = level;
+-                }
+-            }
+-            ch = paragraph.next();
+-            ++i;
+-        }
+-
+-        if (shaper != null) {
+-            NumericShapings.shape(shaper, txt, 0, len);
+-        }
+-        setPara(txt, paraLvl, lvls);
+-    }
+-
++    /* SHADOW DELTA: setPara(AttributedCharacterIterator) is not ported (needs
++     * jdk.internal.access + java.awt TextAttribute constants; TextLine's fast
++     * path uses setPara(char[], byte, byte[])). */
++    
+     /**
+      * Specify whether block separators must be allocated level zero,
+      * so that successive paragraphs will progress from left to right.
+@@ -4550,10 +4321,10 @@
+         for (int i = start; i < limit; ++i) {
+             if (Character.isHighSurrogate(text[i]) && i < (limit-1) &&
+                 Character.isLowSurrogate(text[i+1])) {
+-                if (((1 << UCharacter.getDirection(Character.codePointAt(text, i))) & RTLMask) != 0) {
++                if (((1 << UBiDiProps.INSTANCE.getClass(Character.codePointAt(text, i))) & RTLMask) != 0) { // UCharacter.getDirection delegation inlined
+                     return true;
+                 }
+-            } else if (((1 << UCharacter.getDirection(text[i])) & RTLMask) != 0) {
++            } else if (((1 << UBiDiProps.INSTANCE.getClass(text[i])) & RTLMask) != 0) { // idem
+                 return true;
+             }
+         }
+@@ -4611,74 +4382,9 @@
+         }
+     }
+ 
+-    /**
+-     * Take a <code>Bidi</code> object containing the reordering
+-     * information for a piece of text (one or more paragraphs) set by
+-     * <code>setPara()</code> or for a line of text set by <code>setLine()</code>
+-     * and return a string containing the reordered text.
+-     *
+-     * <p>The text may have been aliased (only a reference was stored
+-     * without copying the contents), thus it must not have been modified
+-     * since the <code>setPara()</code> call.</p>
+-     *
+-     * This method preserves the integrity of characters with multiple
+-     * code units and (optionally) combining characters.
+-     * Characters in RTL runs can be replaced by mirror-image characters
+-     * in the returned string. Note that "real" mirroring has to be done in a
+-     * rendering engine by glyph selection and that for many "mirrored"
+-     * characters there are no Unicode characters as mirror-image equivalents.
+-     * There are also options to insert or remove Bidi control
+-     * characters; see the descriptions of the return value and the
+-     * <code>options</code> parameter, and of the option bit flags.
+-     *
+-     * @param options A bit set of options for the reordering that control
+-     *                how the reordered text is written.
+-     *                The options include mirroring the characters on a code
+-     *                point basis and inserting LRM characters, which is used
+-     *                especially for transforming visually stored text
+-     *                to logically stored text (although this is still an
+-     *                imperfect implementation of an "inverse Bidi" algorithm
+-     *                because it uses the "forward Bidi" algorithm at its core).
+-     *                The available options are:
+-     *                <code>DO_MIRRORING</code>,
+-     *                <code>INSERT_LRM_FOR_NUMERIC</code>,
+-     *                <code>KEEP_BASE_COMBINING</code>,
+-     *                <code>OUTPUT_REVERSE</code>,
+-     *                <code>REMOVE_BIDI_CONTROLS</code>,
+-     *                <code>STREAMING</code>
+-     *
+-     * @return The reordered text.
+-     *         If the <code>INSERT_LRM_FOR_NUMERIC</code> option is set, then
+-     *         the length of the returned string could be as large as
+-     *         <code>getLength()+2*countRuns()</code>.<br>
+-     *         If the <code>REMOVE_BIDI_CONTROLS</code> option is set, then the
+-     *         length of the returned string may be less than
+-     *         <code>getLength()</code>.<br>
+-     *         If none of these options is set, then the length of the returned
+-     *         string will be exactly <code>getProcessedLength()</code>.
+-     *
+-     * @throws IllegalStateException if this call is not preceded by a successful
+-     *         call to <code>setPara</code> or <code>setLine</code>
+-     *
+-     * @see #DO_MIRRORING
+-     * @see #INSERT_LRM_FOR_NUMERIC
+-     * @see #KEEP_BASE_COMBINING
+-     * @see #OUTPUT_REVERSE
+-     * @see #REMOVE_BIDI_CONTROLS
+-     * @see #OPTION_STREAMING
+-     * @see #getProcessedLength
+-     * @stable ICU 3.8
+-     */
+-    public String writeReordered(int options)
+-    {
+-        verifyValidParaOrLine();
+-        if (length == 0) {
+-            /* nothing to do */
+-            return "";
+-        }
+-        return BidiWriter.writeReordered(this, options);
+-    }
+-
++    /* SHADOW DELTA: writeReordered (BidiWriter) is not ported - unused by the
++     * TextLine fast path. */
++    
+     /**
+      * Display the bidi internal state, used in debugging.
+      */
+@@ -4714,69 +4420,6 @@
+         return buf.toString();
+     }
+ 
+-    /**
+-     * A class that provides access to constants defined by
+-     * java.awt.font.TextAttribute without creating a static dependency.
+-     */
+-    private static class TextAttributeConstants {
+-        // Make sure to load the AWT's TextAttribute class before using the constants, if any.
+-        static {
+-            try {
+-                Class.forName("java.awt.font.TextAttribute", true, null);
+-            } catch (ClassNotFoundException e) {}
+-        }
+-        static final JavaAWTFontAccess jafa = SharedSecrets.getJavaAWTFontAccess();
+-
+-        /**
+-         * TextAttribute instances (or a fake Attribute type if
+-         * java.awt.font.TextAttribute is not present)
+-         */
+-        static final AttributedCharacterIterator.Attribute RUN_DIRECTION =
+-            getTextAttribute("RUN_DIRECTION");
+-        static final AttributedCharacterIterator.Attribute NUMERIC_SHAPING =
+-            getTextAttribute("NUMERIC_SHAPING");
+-        static final AttributedCharacterIterator.Attribute BIDI_EMBEDDING =
+-            getTextAttribute("BIDI_EMBEDDING");
+-
+-        /**
+-         * TextAttribute.RUN_DIRECTION_LTR
+-         */
+-        static final Boolean RUN_DIRECTION_LTR = (jafa == null) ?
+-            Boolean.FALSE : (Boolean)jafa.getTextAttributeConstant("RUN_DIRECTION_LTR");
+-
+-        private static AttributedCharacterIterator.Attribute
+-            getTextAttribute(String name)
+-        {
+-            if (jafa == null) {
+-                // fake attribute
+-                return new AttributedCharacterIterator.Attribute(name) { };
+-            } else {
+-                return (AttributedCharacterIterator.Attribute)jafa.getTextAttributeConstant(name);
+-            }
+-        }
+-    }
+-
+-    /**
+-     * A class that provides access to java.awt.font.NumericShaper without
+-     * creating a static dependency.
+-     */
+-    private static class NumericShapings {
+-        // Make sure to load the AWT's NumericShaper class before calling shape, if any.
+-        static {
+-            try {
+-                Class.forName("java.awt.font.NumericShaper", true, null);
+-            } catch (ClassNotFoundException e) {}
+-        }
+-        static final JavaAWTFontAccess jafa = SharedSecrets.getJavaAWTFontAccess();
+-
+-        /**
+-         * Invokes NumericShaping shape(text,start,count) method.
+-         */
+-        static void shape(Object shaper, char[] text, int start, int count) {
+-            if (jafa != null) {
+-                jafa.shape(shaper, text, start, count);
+-            }
+-        }
+-    }
++    /* SHADOW DELTA: TextAttributeConstants dropped with the ACI path above. */
+ 
+ }
+--- a/org/plantumlwasm/shim/icu/text/BidiLine.java
++++ b/org/plantumlwasm/shim/icu/text/BidiLine.java
+@@ -1,3 +1,5 @@
++// PROVENANCE: OpenJDK port. Category: PORT.
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/java.base/share/classes/jdk/internal/icu/text/BidiLine.java [nodiff: package rename]
+ /*
+  * Copyright (c) 2009, 2022, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -33,9 +35,9 @@
+  * (ported from C code written by Markus W. Scherer)
+  */
+ 
+-package jdk.internal.icu.text;
++package org.plantumlwasm.shim.icu.text;
+ 
+-import java.text.Bidi;
++import org.plantumlwasm.shim.java_text.Bidi;
+ import java.util.Arrays;
+ 
+ final class BidiLine {
+--- a/org/plantumlwasm/shim/icu/text/BidiRun.java
++++ b/org/plantumlwasm/shim/icu/text/BidiRun.java
+@@ -1,3 +1,5 @@
++// PROVENANCE: OpenJDK port. Category: PORT.
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/java.base/share/classes/jdk/internal/icu/text/BidiRun.java [nodiff: package rename]
+ /*
+  * Copyright (c) 2009, 2020, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -37,7 +39,7 @@
+  * (ported from C code written by Markus W. Scherer)
+  */
+ 
+-package jdk.internal.icu.text;
++package org.plantumlwasm.shim.icu.text;
+ 
+ /**
+  * A BidiRun represents a sequence of characters at the same embedding level.
+--- a/org/plantumlwasm/shim/icu/text/UTF16.java
++++ b/org/plantumlwasm/shim/icu/text/UTF16.java
+@@ -1,3 +1,5 @@
++// PROVENANCE: OpenJDK port. Category: PORT.
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/java.base/share/classes/jdk/internal/icu/text/UTF16.java [nodiff: package rename, getRawSupplementary -> Character.toCodePoint (identical)]
+ /*
+  * Copyright (c) 2005, 2024, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -29,9 +31,8 @@
+  *******************************************************************************
+  */
+ 
+-package jdk.internal.icu.text;
++package org.plantumlwasm.shim.icu.text;
+ 
+-import jdk.internal.icu.impl.UCharacterProperty;
+ 
+ /**
+  * <p>Standalone utility class providing UTF16 character conversions and
+@@ -236,7 +237,7 @@
+             if (source.length() != offset16) {
+                 char trail = source.charAt(offset16);
+                 if (trail >= TRAIL_SURROGATE_MIN_VALUE && trail <= TRAIL_SURROGATE_MAX_VALUE) {
+-                    return UCharacterProperty.getRawSupplementary(single, trail);
++                    return Character.toCodePoint(single, trail) /* getRawSupplementary, identical */;
+                 }
+             }
+         } else {
+@@ -245,7 +246,7 @@
+                 // single is a trail surrogate so
+                 char lead = source.charAt(offset16);
+                 if (lead >= LEAD_SURROGATE_MIN_VALUE && lead <= LEAD_SURROGATE_MAX_VALUE) {
+-                    return UCharacterProperty.getRawSupplementary(lead, single);
++                    return Character.toCodePoint(lead, single) /* getRawSupplementary, identical */;
+                 }
+             }
+         }
+@@ -293,7 +294,7 @@
+                 char trail = source.charAt(offset16);
+                 if (trail >= UTF16.TRAIL_SURROGATE_MIN_VALUE
+                         && trail <= UTF16.TRAIL_SURROGATE_MAX_VALUE) {
+-                    return UCharacterProperty.getRawSupplementary(single, trail);
++                    return Character.toCodePoint(single, trail) /* getRawSupplementary, identical */;
+                 }
+             }
+         } else {
+@@ -303,7 +304,7 @@
+                 char lead = source.charAt(offset16);
+                 if (lead >= UTF16.LEAD_SURROGATE_MIN_VALUE
+                         && lead <= UTF16.LEAD_SURROGATE_MAX_VALUE) {
+-                    return UCharacterProperty.getRawSupplementary(lead, single);
++                    return Character.toCodePoint(lead, single) /* getRawSupplementary, identical */;
+                 }
+             }
+         }
+@@ -349,7 +350,7 @@
+             }
+             char trail = source[offset16];
+             if (isTrailSurrogate(trail)) {
+-                return UCharacterProperty.getRawSupplementary(single, trail);
++                return Character.toCodePoint(single, trail) /* getRawSupplementary, identical */;
+             }
+         }
+         else { // isTrailSurrogate(single), so
+@@ -359,7 +360,7 @@
+             offset16--;
+             char lead = source[offset16];
+             if (isLeadSurrogate(lead))
+-                return UCharacterProperty.getRawSupplementary(lead, single);
++                return Character.toCodePoint(lead, single) /* getRawSupplementary, identical */;
+         }
+         return single; // return unmatched surrogate
+     }
+--- a/org/plantumlwasm/shim/icu/impl/UBiDiProps.java
++++ b/org/plantumlwasm/shim/icu/impl/UBiDiProps.java
+@@ -1,3 +1,5 @@
++// PROVENANCE: OpenJDK port. Category: PORT.
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/java.base/share/classes/jdk/internal/icu/impl/UBiDiProps.java [nodiff: package rename, NO_JOINING_GROUP inlined]
+ /*
+  * Copyright (c) 2005, 2020, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -41,10 +43,9 @@
+  *   Java port of ubidi_props.h/.c.
+  */
+ 
+-package jdk.internal.icu.impl;
++package org.plantumlwasm.shim.icu.impl;
+ 
+-import jdk.internal.icu.lang.UCharacter;
+-import jdk.internal.icu.util.VersionInfo;
++import org.plantumlwasm.shim.icu.util.VersionInfo;
+ 
+ import java.io.IOException;
+ import java.nio.ByteBuffer;
+@@ -174,7 +175,7 @@
+         if(start<=c && c<limit) {
+             return (int)jgArray2[c-start]&0xff;
+         }
+-        return UCharacter.JoiningGroup.NO_JOINING_GROUP;
++        return 0;   // UCharacter.JoiningGroup.NO_JOINING_GROUP (constant inlined, UCharacter not ported)
+     }
+ 
+     public final int getPairedBracketType(int c) {
+--- a/org/plantumlwasm/shim/icu/impl/ICUBinary.java
++++ b/org/plantumlwasm/shim/icu/impl/ICUBinary.java
+@@ -1,3 +1,5 @@
++// PROVENANCE: OpenJDK port. Category: PORT.
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/java.base/share/classes/jdk/internal/icu/impl/ICUBinary.java [nodiff: package rename, getRequiredData -> embedded UBidiData]
+ /*
+  * Copyright (c) 2003, 2024, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -30,7 +32,7 @@
+  *******************************************************************************
+  */
+ 
+-package jdk.internal.icu.impl;
++package org.plantumlwasm.shim.icu.impl;
+ 
+ import java.io.DataInputStream;
+ import java.io.InputStream;
+@@ -40,7 +42,7 @@
+ import java.nio.ByteOrder;
+ import java.util.Arrays;
+ 
+-import jdk.internal.icu.util.VersionInfo;
++import org.plantumlwasm.shim.icu.util.VersionInfo;
+ 
+ public final class ICUBinary {
+ 
+@@ -77,52 +79,15 @@
+      * @return The data as a read-only ByteBuffer.
+      */
+     public static ByteBuffer getRequiredData(String itemPath) {
+-        final Class<ICUBinary> root = ICUBinary.class;
+-
+-        try (InputStream is = root.getResourceAsStream(itemPath)) {
+-
+-            // is.available() may return 0, or 1, or the total number of bytes in the stream,
+-            // or some other number.
+-            // Do not try to use is.available() == 0 to find the end of the stream!
+-            byte[] bytes;
+-            int avail = is.available();
+-            if (avail > 32) {
+-                // There are more bytes available than just the ICU data header length.
+-                // With luck, it is the total number of bytes.
+-                bytes = new byte[avail];
+-            } else {
+-                bytes = new byte[128];  // empty .res files are even smaller
+-            }
+-            // Call is.read(...) until one returns a negative value.
+-            int length = 0;
+-            for(;;) {
+-                if (length < bytes.length) {
+-                    int numRead = is.read(bytes, length, bytes.length - length);
+-                    if (numRead < 0) {
+-                        break;  // end of stream
+-                    }
+-                    length += numRead;
+-                } else {
+-                    // See if we are at the end of the stream before we grow the array.
+-                    int nextByte = is.read();
+-                    if (nextByte < 0) {
+-                        break;
+-                    }
+-                    int capacity = 2 * bytes.length;
+-                    if (capacity < 128) {
+-                        capacity = 128;
+-                    } else if (capacity < 0x4000) {
+-                        capacity *= 2;  // Grow faster until we reach 16kB.
+-                    }
+-                    bytes = Arrays.copyOf(bytes, capacity);
+-                    bytes[length++] = (byte) nextByte;
+-                }
+-           }
+-            return ByteBuffer.wrap(bytes, 0, length);
+-        }
+-        catch (IOException e) {
+-            throw new UncheckedIOException(e);
++        // SHADOW DELTA: WASI has no classpath resources; the single data item
++        // this port loads (icudt76b/ubidi.icu) is embedded verbatim as raw
++        // bytes (org.plantumlwasm.embed.UBidiData, res_UBidiData module).
++        // Header authentication downstream (readHeader) is unchanged.
++        if (!itemPath.endsWith("/ubidi.icu")) {
++            throw new java.util.MissingResourceException(
++                "ICU data item not embedded: " + itemPath, "ICUBinary", itemPath);
+         }
++        return ByteBuffer.wrap(org.plantumlwasm.embed.UBidiData.bytes());
+     }
+ 
+     /**
+--- a/org/plantumlwasm/shim/icu/impl/Trie2.java
++++ b/org/plantumlwasm/shim/icu/impl/Trie2.java
+@@ -1,3 +1,5 @@
++// PROVENANCE: OpenJDK port. Category: PORT.
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/java.base/share/classes/jdk/internal/icu/impl/Trie2.java [nodiff: package rename]
+ /*
+  * Copyright (c) 2015, 2020, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -30,7 +32,7 @@
+  *******************************************************************************
+  */
+ 
+-package jdk.internal.icu.impl;
++package org.plantumlwasm.shim.icu.impl;
+ 
+ import java.io.IOException;
+ import java.nio.ByteBuffer;
+--- a/org/plantumlwasm/shim/icu/impl/Trie2_16.java
++++ b/org/plantumlwasm/shim/icu/impl/Trie2_16.java
+@@ -1,3 +1,5 @@
++// PROVENANCE: OpenJDK port. Category: PORT.
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/java.base/share/classes/jdk/internal/icu/impl/Trie2_16.java [nodiff: package rename]
+ /*
+  * Copyright (c) 2015, 2020, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -30,7 +32,7 @@
+  *******************************************************************************
+  */
+ 
+-package jdk.internal.icu.impl;
++package org.plantumlwasm.shim.icu.impl;
+ 
+ import java.io.IOException;
+ import java.nio.ByteBuffer;
+--- a/org/plantumlwasm/shim/icu/util/VersionInfo.java
++++ b/org/plantumlwasm/shim/icu/util/VersionInfo.java
+@@ -1,3 +1,5 @@
++// PROVENANCE: OpenJDK port. Category: PORT.
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/java.base/share/classes/jdk/internal/icu/util/VersionInfo.java [nodiff: package rename]
+ /*
+  * Copyright (c) 2005, 2024, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -34,7 +36,7 @@
+  *******************************************************************************
+  */
+ 
+-package jdk.internal.icu.util;
++package org.plantumlwasm.shim.icu.util;
+ 
+ import java.util.concurrent.ConcurrentHashMap;
+ 
+--- a/org/plantumlwasm/shim/java_text/Bidi.java
++++ b/org/plantumlwasm/shim/java_text/Bidi.java
+@@ -1,3 +1,5 @@
++// PROVENANCE: OpenJDK port. Category: PORT.
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/java.base/share/classes/java/text/Bidi.java [nodiff: package rename, ACI constructor dropped]
+ /*
+  * Copyright (c) 2000, 2024, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -33,9 +35,9 @@
+  * patents. This notice and attribution to IBM may not be removed.
+  */
+ 
+-package java.text;
++package org.plantumlwasm.shim.java_text;
+ 
+-import jdk.internal.icu.text.BidiBase;
++import org.plantumlwasm.shim.icu.text.BidiBase;
+ 
+ /**
+  * This class implements the Unicode Bidirectional Algorithm.
+@@ -100,41 +102,10 @@
+         bidiBase = new BidiBase(paragraph.toCharArray(), 0, null, 0, paragraph.length(), flags);
+     }
+ 
+-    /**
+-     * Create Bidi from the given paragraph of text.
+-     * <p>
+-     * The RUN_DIRECTION attribute in the text, if present, determines the base
+-     * direction (left-to-right or right-to-left).  If not present, the base
+-     * direction is computed using the Unicode Bidirectional Algorithm, defaulting to left-to-right
+-     * if there are no strong directional characters in the text.  This attribute, if
+-     * present, must be applied to all the text in the paragraph.
+-     * <p>
+-     * The BIDI_EMBEDDING attribute in the text, if present, represents embedding level
+-     * information.  Negative values from -1 to -62 indicate overrides at the absolute value
+-     * of the level.  Positive values from 1 to 62 indicate embeddings.  Where values are
+-     * zero or not defined, the base embedding level as determined by the base direction
+-     * is assumed.
+-     * <p>
+-     * The NUMERIC_SHAPING attribute in the text, if present, converts European digits to
+-     * other decimal digits before running the bidi algorithm.  This attribute, if present,
+-     * must be applied to all the text in the paragraph.
+-     *
+-     * @param paragraph a paragraph of text with optional character and paragraph attribute information
+-     *
+-     * @see java.desktop/java.awt.font.TextAttribute#BIDI_EMBEDDING
+-     * @see java.desktop/java.awt.font.TextAttribute#NUMERIC_SHAPING
+-     * @see java.desktop/java.awt.font.TextAttribute#RUN_DIRECTION
+-     */
+-    @SuppressWarnings("doclint:reference") // cross-module links
+-    public Bidi(AttributedCharacterIterator paragraph) {
+-        if (paragraph == null) {
+-            throw new IllegalArgumentException("paragraph is null");
+-        }
+-
+-        bidiBase = new BidiBase(0, 0);
+-        bidiBase.setPara(paragraph);
+-    }
+-
++    /* SHADOW DELTA: the AttributedCharacterIterator constructor is not ported
++     * (BidiBase's ACI path needs jdk.internal.access; TextLine's fast path
++     * only uses the char[] constructor below). */
++    
+     /**
+      * Create Bidi from the given text, embedding, and direction information.
+      * The embeddings array may be null.  If present, the values represent embedding level
+@@ -173,21 +144,9 @@
+         bidiBase = new BidiBase(text, textStart, embeddings, embStart, paragraphLength, flags);
+     }
+ 
+-    /**
+-     * Create a Bidi object representing the bidi information on a line of text within
+-     * the paragraph represented by the current Bidi.  This call is not required if the
+-     * entire paragraph fits on one line.
+-     *
+-     * @param lineStart the offset from the start of the paragraph to the start of the line.
+-     * @param lineLimit the offset from the start of the paragraph to the limit of the line.
+-     * @return a {@code Bidi} object
+-     */
+-    public Bidi createLineBidi(int lineStart, int lineLimit) {
+-        AttributedString astr = new AttributedString("");
+-        Bidi newBidi = new Bidi(astr.getIterator());
+-
+-        return bidiBase.setLine(this, bidiBase, newBidi, newBidi.bidiBase, lineStart, lineLimit);
+-    }
++    /* SHADOW DELTA: createLineBidi is not ported (needs the ACI constructor;
++     * the TextLine fast path works on whole paragraphs = single lines). */
++    
+ 
+     /**
+      * Return true if the line is not left-to-right or right-to-left.  This means it either has mixed runs of left-to-right
+--- a/org/plantumlwasm/shim/sun_font/ScriptRun.java
++++ b/org/plantumlwasm/shim/sun_font/ScriptRun.java
+@@ -1,3 +1,5 @@
++// PROVENANCE: OpenJDK port. Category: PORT.
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/java.desktop/share/classes/sun/font/ScriptRun.java [nodiff: package rename]
+ /*
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+  *
+@@ -32,7 +34,7 @@
+  *******************************************************************************
+  */
+ 
+-package sun.font;
++package org.plantumlwasm.shim.sun_font;
+ 
+ /**
+  * {@code ScriptRun} is used to find runs of characters in
+--- a/org/plantumlwasm/shim/sun_font/ScriptRunData.java
++++ b/org/plantumlwasm/shim/sun_font/ScriptRunData.java
+@@ -1,3 +1,5 @@
++// PROVENANCE: OpenJDK port. Category: PORT.
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/java.desktop/share/classes/sun/font/ScriptRunData.java [nodiff: package rename]
+ /*
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+  *
+@@ -30,7 +32,7 @@
+  *******************************************************************************
+  */
+ 
+-package sun.font;
++package org.plantumlwasm.shim.sun_font;
+ 
+ public final class ScriptRunData {
+     private ScriptRunData() {}
+--- a/org/plantumlwasm/shim/sun_font/Script.java
++++ b/org/plantumlwasm/shim/sun_font/Script.java
+@@ -1,3 +1,5 @@
++// PROVENANCE: OpenJDK port. Category: PORT.
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/java.desktop/share/classes/sun/font/Script.java [nodiff: package rename]
+ /*
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+  *
+@@ -28,7 +30,7 @@
+  * (C) Copyright IBM Corp. 2003 - All Rights Reserved
+  */
+ 
+-package sun.font;
++package org.plantumlwasm.shim.sun_font;
+ 
+ public final class Script {
+ 
+--- a/org/plantumlwasm/shim/sun_font/BidiUtils.java
++++ b/org/plantumlwasm/shim/sun_font/BidiUtils.java
+@@ -1,3 +1,5 @@
++// PROVENANCE: OpenJDK port. Category: PORT.
++// UPSTREAM: openjdk/jdk25u@jdk-25.0.2-ga src/java.desktop/share/classes/sun/font/BidiUtils.java [nodiff: package rename, java.text.Bidi import -> shim]
+ /*
+  * Copyright (c) 2000, 2023, Oracle and/or its affiliates. All rights reserved.
+  * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+@@ -33,9 +35,9 @@
+  * patents. This notice and attribution to IBM may not be removed.
+  */
+ 
+-package sun.font;
++package org.plantumlwasm.shim.sun_font;
+ 
+-import java.text.Bidi;
++import org.plantumlwasm.shim.java_text.Bidi;
+ 
+ public final class BidiUtils {
+ 

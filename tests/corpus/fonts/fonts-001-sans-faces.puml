@@ -1,0 +1,4 @@
+@startuml
+' DejaVu Sans : les 4 faces (regular / bold / oblique / bold-oblique)
+Alice -> Bob : normal **gras** //italique// **//gras-italique//**
+@enduml

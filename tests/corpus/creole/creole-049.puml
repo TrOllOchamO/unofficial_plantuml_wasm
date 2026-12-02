@@ -1,0 +1,4 @@
+@startuml
+:<latex>\\mbox{Ы}</latex>;
+note right : <math>"Ыx"</math>
+@enduml

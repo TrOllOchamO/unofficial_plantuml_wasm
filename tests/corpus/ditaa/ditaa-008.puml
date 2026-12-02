@@ -1,0 +1,7 @@
+@startditaa -S -r
+/--------+--------\
+| left   | right  |
++--------+--------+
+| lower  | corner |
+\--------+--------/
+@endditaa

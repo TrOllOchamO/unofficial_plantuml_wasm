@@ -1,0 +1,6 @@
+@startwbs
+* Project <:bulb:>
+** Phase 1 <:heavy_check_mark:>
+** Phase 2 <:warning:>
+*** Task A <:smile:>
+@endwbs

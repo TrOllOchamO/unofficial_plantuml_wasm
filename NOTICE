@@ -1,0 +1,6 @@
+Copyright 2025-2026 the project's contributors
+
+This product includes third-party software, each part under its own
+license: see LICENSING.md and THIRD-PARTY.md, and the license texts in
+licenses/. A binary ships with a licenses/ folder whose LICENSE.md lists
+exactly the parts it contains, their authors and licenses.

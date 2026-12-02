@@ -1,0 +1,5 @@
+@startchart
+h-axis [A, B, C]
+v-axis 0 --> 100
+bar "X" [10, 0x1.8p3, 30]
+@endchart

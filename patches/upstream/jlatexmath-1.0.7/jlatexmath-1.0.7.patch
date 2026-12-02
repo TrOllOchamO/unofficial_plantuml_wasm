@@ -1,0 +1,300 @@
+diff --git a/org/scilab/forge/jlatexmath/DefaultTeXFontParser.java b/org/scilab/forge/jlatexmath/DefaultTeXFontParser.java
+index 3c6436e..2e57022 100644
+--- a/org/scilab/forge/jlatexmath/DefaultTeXFontParser.java
++++ b/org/scilab/forge/jlatexmath/DefaultTeXFontParser.java
+@@ -46,6 +46,22 @@
+ 
+ /* Modified by Calixte Denizet */
+ 
++// PROVENANCE: source overlay of upstream org.scilab.forge.jlatexmath.DefaultTeXFontParser
++// UPSTREAM: opencollab/jlatexmath@1.0.7 jlatexmath/src/main/java/org/scilab/forge/jlatexmath/DefaultTeXFontParser.java sha256:9cae3cebebfe333d
++// Category: PATCH (materialized by ProvenanceGate + jar strip, wins at link by FQN).
++// Index: patches/MANIFEST.md (jlatexmath-noreflect).
++//
++// WHY: createFont registered the created font through
++// getMethod("registerFont")+invoke (Java 1.5 compat, registerFont only
++// exists in Java 6+), not linkable under TeaVM-WASI. On any JDK >= 6 the
++// reflection SUCCEEDS and calls GraphicsEnvironment.registerFont: the
++// overlay makes the direct call, same effects (including the stderr
++// "Cannot register the font" on a false return).
++// WHY (2): compiled from SOURCE, this overlay escapes the ASM pass
++// PatchJlmResources (which rewrites the JAR's classes): its
++// getResourceAsStream calls are rewritten HERE to JlmResources (same
++// argument stack, same package-relative resolution, VERBATIM bytes of the
++// JlmData embed), otherwise the WASI classpath returns null.
+ package org.scilab.forge.jlatexmath;
+ 
+ import java.awt.Font;
+@@ -181,7 +197,7 @@ public class DefaultTeXFontParser {
+     }
+ 
+     public DefaultTeXFontParser() throws ResourceParseException {
+-        this(DefaultTeXFontParser.class.getResourceAsStream(RESOURCE_NAME), RESOURCE_NAME);
++        this(org.plantumlwasm.embed.JlmResources.getResourceAsStream(DefaultTeXFontParser.class, RESOURCE_NAME), RESOURCE_NAME);
+     }
+ 
+     public DefaultTeXFontParser(InputStream file, String name) throws ResourceParseException {
+@@ -300,9 +316,9 @@ public class DefaultTeXFontParser {
+                 // get required string attribute
+                 String include = getAttrValueAndCheckIfNotNull("include", (Element)list.item(i));
+                 if (base == null) {
+-                    fi = parseFontDescriptions(fi, DefaultTeXFontParser.class.getResourceAsStream(include), include);
++                    fi = parseFontDescriptions(fi, org.plantumlwasm.embed.JlmResources.getResourceAsStream(DefaultTeXFontParser.class, include), include);
+                 } else {
+-                    fi = parseFontDescriptions(fi, base.getClass().getResourceAsStream(include), include);
++                    fi = parseFontDescriptions(fi, org.plantumlwasm.embed.JlmResources.getResourceAsStream(base.getClass(), include), include);
+                 }
+             }
+         }
+@@ -314,13 +330,13 @@ public class DefaultTeXFontParser {
+         if (syms != null) { // element present
+             // get required string attribute
+             String include = getAttrValueAndCheckIfNotNull("include", syms);
+-            SymbolAtom.addSymbolAtom(base.getClass().getResourceAsStream(include), include);
++            SymbolAtom.addSymbolAtom(org.plantumlwasm.embed.JlmResources.getResourceAsStream(base.getClass(), include), include);
+         }
+         Element settings = (Element)root.getElementsByTagName("FormulaSettings").item(0);
+         if (settings != null) { // element present
+             // get required string attribute
+             String include = getAttrValueAndCheckIfNotNull("include", settings);
+-            TeXFormula.addSymbolMappings(base.getClass().getResourceAsStream(include), include);
++            TeXFormula.addSymbolMappings(org.plantumlwasm.embed.JlmResources.getResourceAsStream(base.getClass(), include), include);
+         }
+     }
+ 
+@@ -360,7 +376,7 @@ public class DefaultTeXFontParser {
+     }
+ 
+     public static Font createFont(String name) throws ResourceParseException {
+-        return createFont(DefaultTeXFontParser.class.getResourceAsStream(name), name);
++        return createFont(org.plantumlwasm.embed.JlmResources.getResourceAsStream(DefaultTeXFontParser.class, name), name);
+     }
+ 
+     public static Font createFont(InputStream fontIn, String name) throws ResourceParseException {
+@@ -374,16 +390,8 @@ public class DefaultTeXFontParser {
+              * dynamic load then
+              */
+             if (shouldRegisterFonts) {
+-                try {
+-                    Method registerFontMethod = graphicEnv.getClass().getMethod("registerFont", new Class[] { Font.class });
+-                    if ((Boolean) registerFontMethod.invoke(graphicEnv, new Object[] { f }) == Boolean.FALSE) {
+-                        System.err.println("Cannot register the font " + f.getFontName());
+-                    }
+-                } catch (Exception ex) {
+-                    if (!registerFontExceptionDisplayed) {
+-                        System.err.println("Warning: Jlatexmath: Could not access to registerFont. Please update to java 6");
+-                        registerFontExceptionDisplayed = true;
+-                    }
++                if (!graphicEnv.registerFont(f)) {
++                    System.err.println("Cannot register the font " + f.getFontName());
+                 }
+             }
+             return f;
+@@ -415,9 +423,9 @@ public class DefaultTeXFontParser {
+                 Element map;
+                 try {
+                     if (base == null) {
+-                        map = factory.newDocumentBuilder().parse(DefaultTeXFontParser.class.getResourceAsStream(include)).getDocumentElement();
++                        map = factory.newDocumentBuilder().parse(org.plantumlwasm.embed.JlmResources.getResourceAsStream(DefaultTeXFontParser.class, include)).getDocumentElement();
+                     } else {
+-                        map = factory.newDocumentBuilder().parse(base.getClass().getResourceAsStream(include)).getDocumentElement();
++                        map = factory.newDocumentBuilder().parse(org.plantumlwasm.embed.JlmResources.getResourceAsStream(base.getClass(), include)).getDocumentElement();
+                     }
+                 } catch (Exception e) {
+                     throw new XMLResourceParseException("Cannot find the file " + include + "!");
+diff --git a/org/scilab/forge/jlatexmath/JavaFontRenderingBox.java b/org/scilab/forge/jlatexmath/JavaFontRenderingBox.java
+index f9d9fb2..7da9645 100644
+--- a/org/scilab/forge/jlatexmath/JavaFontRenderingBox.java
++++ b/org/scilab/forge/jlatexmath/JavaFontRenderingBox.java
+@@ -43,6 +43,15 @@
+  *
+  */
+ 
++// PROVENANCE: source overlay of upstream org.scilab.forge.jlatexmath.JavaFontRenderingBox
++// UPSTREAM: opencollab/jlatexmath@1.0.7 jlatexmath/src/main/java/org/scilab/forge/jlatexmath/JavaFontRenderingBox.java sha256:2d1c7b2f6acbf23c
++// Category: PATCH (materialized by ProvenanceGate + jar strip, wins at link by FQN).
++// Index: patches/MANIFEST.md (jlatexmath-noreflect).
++//
++// WHY: the <clinit> reads KERNING/KERNING_ON/LIGATURES/LIGATURES_ON through
++// getField (Java 1.5 compat), not linkable under TeaVM-WASI. On any JDK >= 6
++// the reflection SUCCEEDS and yields exactly these constants: the overlay
++// reads them directly, values identical to the CLI.
+ package org.scilab.forge.jlatexmath;
+ 
+ import java.awt.Font;
+@@ -71,12 +80,10 @@ public class JavaFontRenderingBox extends Box {
+     private static Integer LIGATURES_ON;
+ 
+     static {
+-        try { // to avoid problems with Java 1.5
+-            KERNING = (TextAttribute) (TextAttribute.class.getField("KERNING").get(TextAttribute.class));
+-            KERNING_ON = (Integer) (TextAttribute.class.getField("KERNING_ON").get(TextAttribute.class));
+-            LIGATURES = (TextAttribute) (TextAttribute.class.getField("LIGATURES").get(TextAttribute.class));
+-            LIGATURES_ON = (Integer) (TextAttribute.class.getField("LIGATURES_ON").get(TextAttribute.class));
+-        } catch (Exception e) { }
++        KERNING = TextAttribute.KERNING;
++        KERNING_ON = TextAttribute.KERNING_ON;
++        LIGATURES = TextAttribute.LIGATURES;
++        LIGATURES_ON = TextAttribute.LIGATURES_ON;
+     }
+ 
+     public JavaFontRenderingBox(String str, int type, float size, Font f, boolean kerning) {
+diff --git a/org/scilab/forge/jlatexmath/MacroInfo.java b/org/scilab/forge/jlatexmath/MacroInfo.java
+index fd947f4..b6f4d0d 100644
+--- a/org/scilab/forge/jlatexmath/MacroInfo.java
++++ b/org/scilab/forge/jlatexmath/MacroInfo.java
+@@ -43,10 +43,21 @@
+  *
+  */
+ 
++// PROVENANCE: source overlay of upstream org.scilab.forge.jlatexmath.MacroInfo
++// UPSTREAM: opencollab/jlatexmath@1.0.7 jlatexmath/src/main/java/org/scilab/forge/jlatexmath/MacroInfo.java sha256:3946530ab14eebb8
++// Category: PATCH (materialized by ProvenanceGate + jar strip, wins at link by FQN).
++// Index: patches/MANIFEST.md (jlatexmath-noreflect).
++//
++// WHY: the TeaVM-WASI backend does not support runtime reflection
++// (Class.forName(variable)/getDeclaredMethod/Method.invoke do not link).
++// In the shaded jar, the ONLY use of this path is
++// NewCommandMacro.addNewCommand -> new MacroInfo("org.scilab.forge.jlatexmath.
++// NewCommandMacro", "executeMacro", ...): the overlay replaces the
++// Method+invoke with the direct call NewCommandMacro.executeMacro, identical
++// semantics (same stderr messages on an unknown class, same ParseException
++// wrapping of an exception thrown by the macro, same NPE on a null pack).
+ package org.scilab.forge.jlatexmath;
+ 
+-import java.lang.reflect.InvocationTargetException;
+-import java.lang.reflect.Method;
+ import java.util.HashMap;
+ 
+ public class MacroInfo {
+@@ -55,46 +66,41 @@ public class MacroInfo {
+     public static HashMap<String, Object> Packages = new HashMap<String, Object>();
+ 
+     public Object pack;
+-    public Method macro;
+     public int nbArgs;
+     public boolean hasOptions = false;
+     public int posOpts;
+ 
+-    public MacroInfo(Object pack, Method macro, int nbArgs) {
++    public MacroInfo(Object pack, int nbArgs) {
+         this.pack = pack;
+-        this.macro = macro;
+         this.nbArgs = nbArgs;
+     }
+ 
+-    public MacroInfo(Object pack, Method macro, int nbArgs, int posOpts) {
+-        this(pack, macro, nbArgs);
+-        this.hasOptions = true;
+-        this.posOpts = posOpts;
+-    }
+-
+     public MacroInfo(int nbArgs, int posOpts) {
+-        this(null, (Method) null, nbArgs);
++        this(null, nbArgs);
+         this.hasOptions = true;
+         this.posOpts = posOpts;
+     }
+ 
+     public MacroInfo(int nbArgs) {
+-        this(null, (Method) null, nbArgs);
++        this(null, nbArgs);
++    }
++
++    private static Object newPackage(String className) throws ClassNotFoundException {
++        if ("org.scilab.forge.jlatexmath.NewCommandMacro".equals(className))
++            return new NewCommandMacro();
++        throw new ClassNotFoundException(className);
+     }
+ 
+     public MacroInfo(String className, String methodName, float nbArgs) {
+         int nba = (int) nbArgs;
+-        Class<?>[] args = new Class<?>[] {TeXParser.class, String[].class};
+ 
+         try {
+             Object pack = Packages.get(className);
+             if (pack == null) {
+-                Class<?> cl = Class.forName(className);
+-                pack = cl.getConstructor(new Class[0]).newInstance(new Object[0]);
++                pack = newPackage(className);
+                 Packages.put(className, pack);
+             }
+             this.pack = pack;
+-            this.macro = pack.getClass().getDeclaredMethod(methodName, args);
+             this.nbArgs = nba;
+         } catch (Exception e) {
+             System.err.println("Cannot load package " + className + ":");
+@@ -104,17 +110,14 @@ public class MacroInfo {
+ 
+     public MacroInfo(String className, String methodName, float nbArgs, float posOpts) {
+         int nba = (int) nbArgs;
+-        Class<?>[] args = new Class<?>[] {TeXParser.class, String[].class};
+ 
+         try {
+             Object pack = Packages.get(className);
+             if (pack == null) {
+-                Class<?> cl = Class.forName(className);
+-                pack = cl.getConstructor(new Class[0]).newInstance(new Object[0]);
++                pack = newPackage(className);
+                 Packages.put(className, pack);
+             }
+             this.pack = pack;
+-            this.macro = pack.getClass().getDeclaredMethod(methodName, args);
+             this.nbArgs = nba;
+             this.hasOptions = true;
+             this.posOpts = (int) posOpts;
+@@ -125,16 +128,12 @@ public class MacroInfo {
+     }
+ 
+     public Object invoke(final TeXParser tp, final String[] args) throws ParseException {
+-        Object[] argsMethod = {(Object) tp, (Object) args};
+         try {
+-            return macro.invoke(pack, argsMethod);
+-        } catch (IllegalAccessException e) {
+-            throw new ParseException("Problem with command " + args[0] + " at position " + tp.getLine() + ":" + tp.getCol() + "\n", e);
+-        } catch (IllegalArgumentException e) {
+-            throw new ParseException("Problem with command " + args[0] + " at position " + tp.getLine() + ":" + tp.getCol() + "\n", e);
+-        } catch (InvocationTargetException e) {
+-            Throwable th = e.getCause();
+-            throw new ParseException("Problem with command " + args[0] + " at position " + tp.getLine() + ":" + tp.getCol() + "\n" + th.getMessage());
++            return ((NewCommandMacro) pack).executeMacro(tp, args);
++        } catch (RuntimeException e) {
++            if (pack == null)
++                throw e;
++            throw new ParseException("Problem with command " + args[0] + " at position " + tp.getLine() + ":" + tp.getCol() + "\n" + e.getMessage());
+         }
+     }
+ }
+diff --git a/org/scilab/forge/jlatexmath/TeXFormula.java b/org/scilab/forge/jlatexmath/TeXFormula.java
+index 96ac6ca..3c9fd2e 100644
+--- a/org/scilab/forge/jlatexmath/TeXFormula.java
++++ b/org/scilab/forge/jlatexmath/TeXFormula.java
+@@ -46,6 +46,17 @@
+ 
+ /* Modified by Calixte Denizet */
+ 
++// PROVENANCE: source overlay of upstream org.scilab.forge.jlatexmath.TeXFormula
++// UPSTREAM: opencollab/jlatexmath@1.0.7 jlatexmath/src/main/java/org/scilab/forge/jlatexmath/TeXFormula.java sha256:829b20808d55bbb7
++// Category: PATCH (materialized by ProvenanceGate + jar strip, wins at link by FQN).
++// Index: patches/MANIFEST.md (jlatexmath-noreflect).
++//
++// WHY: the <clinit> registers the Cyrillic/Greek alphabets through
++// Class.forName+newInstance (the classes ARE in the shaded jar, the
++// reflection SUCCEEDS on the CLI), not linkable under TeaVM-WASI. The
++// overlay instantiates directly, same effects (registerAlphabet is a put
++// per Unicode block, idempotent; ConverterSvg redoes the same registration
++// on the CLI as it does here).
+ package org.scilab.forge.jlatexmath;
+ 
+ import java.awt.Color;
+@@ -138,8 +149,8 @@ public class TeXFormula {
+         parser.parseSymbolToFormulaMappings(symbolFormulaMappings, symbolTextMappings);
+ 
+         try {
+-            DefaultTeXFont.registerAlphabet((AlphabetRegistration) Class.forName("org.scilab.forge.jlatexmath.cyrillic.CyrillicRegistration").newInstance());
+-            DefaultTeXFont.registerAlphabet((AlphabetRegistration) Class.forName("org.scilab.forge.jlatexmath.greek.GreekRegistration").newInstance());
++            DefaultTeXFont.registerAlphabet(new org.scilab.forge.jlatexmath.cyrillic.CyrillicRegistration());
++            DefaultTeXFont.registerAlphabet(new org.scilab.forge.jlatexmath.greek.GreekRegistration());
+         } catch (Exception e) { }
+ 
+         //setDefaultDPI();

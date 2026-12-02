@@ -1,0 +1,5 @@
+@startuml
+' DejaVu Sans Mono : les 4 faces via defaultFontName
+skinparam defaultFontName DejaVu Sans Mono
+Alice -> Bob : normal **gras** //italique// **//gras-italique//**
+@enduml

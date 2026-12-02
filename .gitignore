@@ -1,0 +1,62 @@
+# Everything here is generated or downloaded: the build and the tests make it
+# again from the committed sources, the pinned fetch scripts and the
+# toolchain image. The repository holds no binary and no generated source.
+
+# Build outputs: Maven and TeaVM (target/, which also holds the generated
+# sources), the named builds (dist/), and the download and build caches.
+target/
+dist/
+.cache/
+*.wasm
+*.wat
+*.class
+
+# Third-party C trees, downloaded by the sha256-pinned fetch-*.sh scripts and
+# checked against the committed PROVENANCE.sha256 at every build.
+third-party/*/dl/
+third-party/*/src/
+third-party/graphviz/expat/dl/
+third-party/graphviz/expat/src/
+third-party/harfbuzz/lmodern/
+# What the C builds produce next to those trees: generated sources, native
+# tools, build stamps, and configure leftovers.
+third-party/*/.build-emcc.stamp
+third-party/harfbuzz/fonts_data.c
+third-party/brotli/brotli-cli
+third-party/xetex/wasirun
+third-party/wasmtime/wasmdbg
+third-party/graphviz/native-install/
+third-party/graphviz/native-bin/
+third-party/**/*.3.pdf
+third-party/graphviz/**/a.out
+third-party/graphviz/**/a.out.js
+third-party/graphviz/**/.dirstamp
+third-party/graphviz/**/gvedit.pro
+third-party/graphviz/**/debian/*.install
+third-party/graphviz/expat/**/cmake/**/expat-*config*.cmake
+third-party/graphviz/expat/**/run.sh
+
+# Build tools: downloads, fetched emoji sets, and the classes the test
+# harness compiles (wrapper-classes/, cli-overlay/ for the reference CLI).
+build-tools/dl/
+build-tools/emoji-sets/
+build-tools/wrapper-classes/
+build-tools/cli-overlay/
+
+# Tests: the CLI references (make refs-all writes them from tests/refs.matrix
+# and the pinned reference toolchain) and the wasm outputs compared to them.
+tests/refs/
+tests/ours/
+.work/
+
+# The outputs of the example hosts (examples/Check.java).
+examples/js/demo.svg
+examples/js/demo.png
+examples/c/plantuml
+examples/c/demo.svg
+examples/rust/demo.svg
+examples/typst/demo.pdf
+
+# Local tool settings.
+.claude/
+.DS_Store
