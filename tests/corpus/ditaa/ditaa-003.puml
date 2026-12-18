@@ -1,0 +1,5 @@
+@startditaa --no-shadows
++-----+     +-----+
+| in  +---->+ out |
++-----+     +-----+
+@endditaa

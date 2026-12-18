@@ -1,0 +1,7 @@
+@startchart
+orientation horizontal
+x-axis [Jan, Feb, Mar]
+y-axis "Count" 0 --> 100
+bar "Hits" [20, 65, 90] #2ecc71
+annotation "Peak" at (2, 90)
+@endchart

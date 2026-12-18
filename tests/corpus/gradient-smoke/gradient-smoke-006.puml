@@ -1,0 +1,12 @@
+@startuml
+' sprite [WxH/color] compose sur fond degrade : exerce HColorGradient.getRGB
+' (SpriteColor.toUImage), garde isTeaVM neutralise (renvoyait 0 => pixels
+' transparents, PNG embarque RGBA au lieu du RGB opaque du CLI).
+sprite $cs [4x4/color] {
+GGHHIIJJ
+KKLLMMNN
+OOPPQQRR
+SSTTUUVV
+}
+rectangle "hello <$cs*3>" #Red-Green
+@enduml

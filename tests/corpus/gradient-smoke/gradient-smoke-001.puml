@@ -1,0 +1,4 @@
+@startuml
+participant A #red-green
+A -> A : loop
+@enduml

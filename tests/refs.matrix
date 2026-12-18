@@ -1,0 +1,41 @@
+# Family -> reference-format matrix (source of truth for generation).
+# tests/refs/ = GENERATED artifacts (gitignored); this file states WHICH couples
+# to regenerate after a clone via make refs-all. svg = family root; others = subdirs.
+# Snapshot of the tree; edit by hand when adding a family/format.
+activity-diagram-beta=latex,pdf,svg
+activity-diagram-legacy=svg
+archimate-diagram=svg
+chart-diagram=png,svg
+class-diagram=atxt,pdf,png,svg,utxt,xmi
+component-diagram=atxt,graphml,svg,utxt
+coverage-sweep=svg,png
+creole=latex,pdf,png,svg
+deployment-diagram=atxt,graphml,svg,utxt
+ditaa=atxt,png
+ebnf=png,svg
+emoji_smoke=svg
+env-info=svg
+er-diagram=svg
+fonts=png,svg
+gantt-diagram=svg
+clip-smoke=png
+gradient-smoke=png
+json=png,svg
+link=svg,png
+math=latex,pdf,png,svg
+mindmap-diagram=svg
+nwdiag=png,svg
+object-diagram=atxt,svg,utxt,xmi
+regex=svg
+salt=latex,pdf,png,svg
+sequence-diagram=atxt,braille,eps,html5,latex,pdf,png,svg,utxt,vdx
+shadowing=png,svg
+skinparam=svg
+state-diagram=atxt,png,scxml,svg,utxt
+style=svg
+svg-sprite=png,svg
+timing-diagram=png,svg
+unicode=latex,pdf,png,svg
+use-case-diagram=atxt,graphml,svg,utxt
+wbs-diagram=png,svg
+yaml=svg

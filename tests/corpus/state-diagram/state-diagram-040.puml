@@ -1,0 +1,6 @@
+@startuml
+[*] --> Idle
+Idle -[node]-> Running : start
+Running --> Idle : stop
+Running --> [*]
+@enduml

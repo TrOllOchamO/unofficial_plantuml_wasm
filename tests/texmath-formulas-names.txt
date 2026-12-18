@@ -1,0 +1,7 @@
+# By-NAME native font lookups (fontconfig universe of the container).
+\hbox{{\font\zz="DejaVu Sans" at 10pt \zz Hello Name}}
+\hbox{{\font\zz="DejaVu Sans/B" at 10pt \zz Bold Name}}
+\hbox{{\font\zz="DejaVu Serif/I" at 9pt \zz Serif Italic}}
+\hbox{{\font\zz="Latin Modern Roman" at 10pt \zz LM by name fi}}
+\hbox{{\font\zz="Latin Modern Mono" at 8pt \zz mono 42}}
+\text{avant}\ \hbox{{\font\zz="DejaVu Sans Mono" at 10pt \zz XY}}\ 2^{n}

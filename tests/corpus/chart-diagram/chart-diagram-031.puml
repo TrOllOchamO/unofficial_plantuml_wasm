@@ -1,0 +1,8 @@
+@startchart
+h-axis [Q1, Q2, Q3, Q4]
+v-axis 0 --> 200
+stackMode stacked
+bar "A" [40, 55, 40, 60] #3498db
+bar "B" [30, 25, 45, 50] #e74c3c
+legend right
+@endchart

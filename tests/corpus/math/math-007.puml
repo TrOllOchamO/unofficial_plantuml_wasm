@@ -1,0 +1,6 @@
+@startuml
+class Combinatoire {
+  {field} <latex>\binom{n}{k} = \frac{n!}{k!(n-k)!}</latex>
+}
+note right of Combinatoire : <latex>\overline{AB} \perp \hat{v}\ ; \ \prod_{i=1}^{n} x_i</latex>
+@enduml

@@ -1,0 +1,6 @@
+@startuml
+scale 0.5
+Alice -> Bob : premiere page
+newpage
+Bob -> Alice : deuxieme page
+@enduml

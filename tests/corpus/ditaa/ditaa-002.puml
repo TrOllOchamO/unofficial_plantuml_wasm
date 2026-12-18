@@ -1,0 +1,7 @@
+@startditaa -E --round-corners
+/----+----\
+| A  | B  |
++----+----+
+| eb |cGRE|
+\----+----/
+@endditaa

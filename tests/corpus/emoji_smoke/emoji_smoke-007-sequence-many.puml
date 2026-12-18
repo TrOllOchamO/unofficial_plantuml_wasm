@@ -1,0 +1,5 @@
+@startuml
+Alice -> Bob: <:smile:> <:heart:> <:thumbsup:>
+Bob --> Alice: <:heavy_check_mark:> <:warning:> <:bulb:>
+note over Alice, Bob: all six emojis rendered inline
+@enduml

@@ -1,0 +1,5 @@
+@startuml
+skinparam shadowing true
+Alice -> Bob : hello
+note right of Bob : shadowed note
+@enduml

@@ -1,0 +1,3 @@
+@startuml
+A -> B : مَرْحَبًا
+@enduml

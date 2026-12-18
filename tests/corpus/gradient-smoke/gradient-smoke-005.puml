@@ -1,0 +1,4 @@
+@startuml
+skinparam backgroundColor Red-Green
+Alice -> Bob : hi
+@enduml

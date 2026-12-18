@@ -1,0 +1,8 @@
+@startuml
+skinparam shadowing true
+skinparam roundcorner 12
+package "Box" {
+  [Component A] --> [Component B]
+}
+note bottom of [Component B] : rounded shadows
+@enduml

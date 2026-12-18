@@ -1,0 +1,9 @@
+@startuml
+skinparam shadowing true
+class Animal {
+  +name : String
+  +speak() : void
+}
+class Dog
+Animal <|-- Dog
+@enduml

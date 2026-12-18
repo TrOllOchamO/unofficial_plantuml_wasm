@@ -1,0 +1,4 @@
+@startuml
+Alice -> Bob : <math>int_0^1 f(x) dx</math>
+note right of Bob : <latex>\sum_{i=0}^{n} i = \frac{n(n+1)}{2}</latex>
+@enduml

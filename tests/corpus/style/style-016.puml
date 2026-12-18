@@ -1,0 +1,18 @@
+@startuml
+<style>
+  sequenceDiagram {
+    participant {
+      FontName Roboto
+      FontColor green
+      FontSize 26
+      FontStyle italic
+      LineColor #E00
+      FontWeight 900
+    }
+  }
+</style>
+
+participant Alice
+participant Bob
+Alice -> Bob : hello
+@enduml

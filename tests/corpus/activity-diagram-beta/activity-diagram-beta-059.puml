@@ -1,0 +1,6 @@
+@startuml
+while (<:cloud_with_rain:>)
+  :<:umbrella:>; <<icon>>
+endwhile
+-<<icon>><:closed_umbrella:>
+@enduml

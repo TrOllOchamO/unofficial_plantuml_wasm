@@ -1,0 +1,33 @@
+% PROVENANCE: our own build input. Category: GLUE (build).
+% The LatexManager preamble (net.sourceforge.plantuml.LatexManager: standalone
+% [tikz] + amsmath) precompiled into plantuml.fmt by mylatexformat.
+% XeTeX cannot \dump native fonts, and \normalsize already loads
+% [lmroman10-regular] (TU encoding) while the class is read. During the dump
+% \define@newfont is bypassed for TU-encoded fonts ONLY (the kernel's own
+% \split@name reads the encoding off \font@name; TFM fonts, math families
+% included, are loaded and dumped exactly as the reference does); the LaTeX
+% font STATE is dumped as usual and the deferred loads happen at
+% \begin{document} through \selectfont. Proven identical to the reference
+% (current font, \baselineskip, all bench measures) natively and under wasm.
+\makeatletter
+\let\plantuml@define@newfont\define@newfont
+\edef\plantuml@TU{\detokenize{TU}}
+\def\define@newfont{%
+  \begingroup
+    \escapechar\m@ne
+    \expandafter\expandafter\expandafter
+       \split@name\expandafter\string\font@name\@nil
+    \ifx\f@encoding\plantuml@TU \aftergroup\@gobble \else \aftergroup\@firstofone \fi
+  \endgroup
+  {\plantuml@define@newfont}}
+% \errorstopmode: \dump freezes the interaction mode into the fmt; the dump
+% itself runs -interaction=nonstopmode (loud batch failures), but at reuse the
+% engine must be back in errorstop like the reference xelatex process
+% (terminal-fed protocol: in nonstop, asking for the next terminal line is the
+% FATAL "*** (job aborted, no legal \end found)").
+\AtBeginDocument{\errorstopmode\let\define@newfont\plantuml@define@newfont\selectfont}
+\makeatother
+\documentclass[tikz]{standalone}
+\usepackage{amsmath}
+\begin{document}
+\end{document}

@@ -1,0 +1,6 @@
+@startuml
+scale 1.5
+!pragma teoz true
+Alice -> Bob : gauche
+& Carol -> Dave : droite
+@enduml

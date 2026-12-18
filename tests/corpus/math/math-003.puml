@@ -1,0 +1,6 @@
+@startuml
+class Formula {
+  {field} <math>sqrt(a^2+b^2)</math>
+}
+note top of Formula : <latex>\alpha\beta\Gamma\Omega</latex>
+@enduml

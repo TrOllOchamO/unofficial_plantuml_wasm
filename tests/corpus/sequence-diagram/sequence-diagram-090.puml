@@ -1,0 +1,10 @@
+@startuml
+!pragma teoz true
+
+{start} Alice -> Bob : commencer a faire quelque chose pour une certaine duree
+Bob -> Max : quelque chose
+Max -> Bob : quelque chose d'autre
+{end} Bob -> Alice : terminer
+
+{start} <-> {end} : la duree en question
+@enduml

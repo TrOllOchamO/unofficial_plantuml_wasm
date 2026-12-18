@@ -1,0 +1,7 @@
+' PROVENANCE: our own test fixture (Apache-2.0). A theme FILE of the project,
+' embedded by tests/configs/user-files.properties (feature.embed.themes).
+skinparam backgroundColor #FDF6E3
+skinparam sequenceParticipantBackgroundColor #FFCC00
+skinparam sequenceParticipantBorderColor #8A6D00
+skinparam sequenceArrowColor #0044CC
+skinparam sequenceLifeLineBorderColor #DD0000

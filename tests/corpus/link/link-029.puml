@@ -1,0 +1,5 @@
+@startuml
+[*] --> Active
+Active --> Done : finish [[https://plantuml.com/state-diagram details]]
+Done --> [*]
+@enduml

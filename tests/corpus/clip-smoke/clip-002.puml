@@ -1,0 +1,7 @@
+@startuml
+scale 0.75
+Alice -> Bob : un
+Alice -> Bob : deux
+newpage
+Bob -> Alice : trois
+@enduml

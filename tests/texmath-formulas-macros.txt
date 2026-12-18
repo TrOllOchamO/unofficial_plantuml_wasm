@@ -1,0 +1,18 @@
+x^2+y_1=z_3^2
+\alpha\beta\Gamma\Omega
+\sum_{i=0}^{n} i = \frac{n(n+1)}{2}
+{\int_{{0}}^{{1}}}{f{{\left({x}\right)}}}{\left.{d}{x}\right.}
+\binom{n}{k}
+\overline{AB}
+\hat{x}+\vec{v}
+\text{si } x>0
+\begin{pmatrix} a & b \\ c & d \end{pmatrix}
+\underbrace{a+b}_{n}
+\tilde{f}(\omega)
+\dot{x}=\ddot{y}
+x \pmod{p}
+\left\{ x \mid x>0 \right\}
+\operatorname{argmax}_x f(x)
+\frac{\partial^2 u}{\partial x^2}
+\oint_C F \cdot dr
+\prod_{i=1}^{n} x_i

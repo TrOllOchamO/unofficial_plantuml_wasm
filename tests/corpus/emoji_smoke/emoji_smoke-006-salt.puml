@@ -1,0 +1,7 @@
+@startsalt
+{
+  Name | "Alice"
+  Status | <:heavy_check_mark:> Active
+  Mood | <:smile:>
+}
+@endsalt

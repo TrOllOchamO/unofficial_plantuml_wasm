@@ -1,0 +1,9 @@
+@startuml
+start
+:{{
+Alice -> Bob : ping
+Bob --> Alice : pong
+}}
+Sous-diagramme;
+stop
+@enduml

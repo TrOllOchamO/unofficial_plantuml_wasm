@@ -1,0 +1,73 @@
+# Formula corpus of the texmath bench (one per line, the content of $...$).
+# Staged progression of the mlist_to_hlist port: each stage adds
+# constructions; the engine must stay byte-equal on ALL stages already
+# green. The formulas of corpus cases math-001..006 are included
+# verbatim (the final parity of the math x latex family depends on them).
+#
+# Stage 1: simple Ords (cmmi letters, cmr digits), juxtaposition.
+x
+y
+a
+z
+2
+12
+ab
+x2
+abc
+xyz
+# Stage 2: spacing classes (Bin/Rel/Open/Close/Punct).
+x+y
+x-y
+x=y
+a+b+c
+x<y
+x>z
+(x)
+[a]
+x,y
+f(x)
+a=b+c
+# Stage 3: superscripts/subscripts (make_scripts, script sizes).
+x^2
+y_1
+x^2+y_1
+z_3^2
+x^2+y_1=z_3^2
+x^{22}
+a_{ij}
+e^{-x}
+x^y_z
+# Stage 4: Greek letters and symbols (mathchardef).
+\alpha
+\beta
+\Gamma
+\Omega
+\alpha\beta\Gamma\Omega
+\pi
+\infty
+\alpha+\beta
+# Stage 5: operators with limits (\sum/\int, display OFF inside \sbox).
+\sum
+\int
+\sum_{i=0}^{n} i
+\int_0^1 f(x) dx
+\int_0^\infty e^{-x}
+# Stage 6: fractions and radicals.
+\frac{a}{b}
+\frac{n(n+1)}{2}
+\sqrt{2}
+\sqrt{a^2+b^2}
+e^{i\pi}+1=0
+# Stage 7: full formulas of corpus cases math-002/005.
+\sum_{i=0}^{n} i = \frac{n(n+1)}{2}
+\sum_{i=0}^{n-1} (a_i + b_i^2) = \int_0^\infty e^{-x}\,dx
+lim_{x \to 0} \frac{\sin x}{x} = 1
+# Stage 8: the REAL TeX strings produced by ASCIIMathTeXImg (getSource of
+# the corpus <math> blocks), systematic nucleus groups {y}_{{1}}.
+{x}^{{2}}+{y}_{{1}}={{z}_{{3}}^{{2}}}
+\sqrt{{{a}^{{2}}+{b}^{{2}}}}
+{\int_{{0}}^{{1}}}{f{{\left({x}\right)}}}{\left.{d}{x}\right.}
+\lim_{{{x}\to{0}}}\frac{{{\sin{{x}}}}}{{x}}={1}
+{y}_{{1}}
+{y}
+{y}z

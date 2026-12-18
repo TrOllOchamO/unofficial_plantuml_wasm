@@ -1,0 +1,5 @@
+@startuml
+Alice -> Bob: request
+note right: <:warning:> careful
+Bob --> Alice: <:thumbsup:> done
+@enduml

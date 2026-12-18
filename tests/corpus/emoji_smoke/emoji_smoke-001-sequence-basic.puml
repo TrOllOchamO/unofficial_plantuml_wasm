@@ -1,0 +1,4 @@
+@startuml
+Alice -> Bob: Hello <:smile:>
+Bob --> Alice: Hi <:heart:>
+@enduml
